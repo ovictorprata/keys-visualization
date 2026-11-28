@@ -1,72 +1,66 @@
 # Keys Visualization
 
-Mostra na tela as teclas e atalhos que você pressiona, para gravações de tela, aulas e apresentações. Inspirado no [keyviz](https://github.com/mulaRahul/keyviz), feito do zero com foco em configuração visual: em vez de digitar coordenadas X e Y, você **arrasta as teclas** para o lugar onde quer que elas apareçam.
+**English** · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Italiano](docs/i18n/README.it.md) · [Nederlands](docs/i18n/README.nl.md) · [Polski](docs/i18n/README.pl.md) · [Русский](docs/i18n/README.ru.md) · [Українська](docs/i18n/README.uk.md) · [Türkçe](docs/i18n/README.tr.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [简体中文](docs/i18n/README.zh-CN.md) · [Bahasa Indonesia](docs/i18n/README.id.md)
 
-## Baixar
+Shows the keys and shortcuts you press on screen, for screen recordings, classes and presentations. Inspired by [keyviz](https://github.com/mulaRahul/keyviz) and built from scratch with a focus on visual setup: instead of typing X and Y coordinates, you **drag the keys** to where you want them.
 
-Vá em [Releases](https://github.com/ovictorprata/keys-visualization/releases) e escolha:
+## Download
 
-| Arquivo | Para quem |
+Go to [Releases](https://github.com/ovictorprata/keys-visualization/releases) and pick one:
+
+| File | For |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_pt-BR.msi` | Instalador padrão do Windows |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Instalador que não pede permissão de administrador |
-| `Keys-Visualization-vx.y.z-portatil.exe` | Roda direto, sem instalar |
+| `Keys Visualization_x.y.z_x64_en-US.msi` | Standard Windows installer |
+| `Keys Visualization_x.y.z_x64-setup.exe` | Installer that does not ask for administrator permission |
+| `Keys-Visualization-vx.y.z-portable.exe` | Runs directly, without installing |
 
-Requer Windows 10 ou 11 (usa o WebView2, que já vem no sistema). Como o app ainda não tem assinatura digital, o Windows pode mostrar o aviso do SmartScreen: clique em **Mais informações → Executar assim mesmo**.
+Requires Windows 10 or 11 (it uses WebView2, which ships with the system). The app is not digitally signed yet, so Windows may show a SmartScreen warning: click **More info → Run anyway**.
 
-## Como usar
+## How to use
 
-- A janela de configurações tem um menu lateral com **Posição**, **Teclas**, **Aparência**, **Mouse** e **Geral**.
-- Em **Posição** aparece uma miniatura do seu monitor. **Arraste as teclas** para posicionar e **puxe os cantos** para mudar o tamanho. Elas encaixam nas bordas e no centro; segure **Alt** para soltar livre. As setas do teclado ajustam fino.
-- **Ajustar na tela real** escurece a tela e deixa você arrastar e redimensionar no lugar exato. Enter ou Esc concluem.
-- Combinações seguidas com o mesmo modificador ficam juntas: `Ctrl` segurado com `K` e depois `E` aparece como uma combinação só. Repetir a mesma tecla mostra um contador no canto dela.
-- Fechar a janela não encerra o app. Ele continua na bandeja do sistema, onde dá para **pausar**, abrir as configurações ou **sair**.
+- The settings window has a side menu with **Position**, **Keys**, **Appearance**, **Mouse** and **General**.
+- In **Position** you see a miniature of your monitor. **Drag the keys** to place them and **pull the corners** to resize them. They snap to the edges and the center; hold **Alt** to place them freely. The arrow keys fine-tune the position.
+- **Adjust on the real screen** dims the screen so you can drag and resize the keys exactly where they will appear. Press Enter or Esc to finish.
+- Combinations with the same modifier stay together: holding `Ctrl` and pressing `K` then `E` shows a single combination. Repeating a key shows a counter in its corner.
+- Closing the window does not quit the app. It stays in the system tray, where you can **pause** it, open the settings or **quit**.
 
-### Opções
+## Options
 
-- **Teclas:** só atalhos ou tudo que você digita; quais teclas aparecem sozinhas (Esc, Tab, F1 a F12 e Print Screen vêm ligadas; Enter, Backspace, setas e outras podem ser ligadas); layout do teclado (automático, ABNT2 ou americano); quantas combinações ficam visíveis e por quanto tempo
-- **Aparência:** em relevo ou plana, cor e opacidade da tecla, cor do texto, maiúsculas/minúsculas, teclas como Shift e Enter com símbolo, nome ou ambos, tamanho, cantos, animação e duração
-- **Mouse:** círculo no clique (cor e tamanho), indicador de qual botão foi usado e atalhos como `Ctrl + Clique`
-- **Geral:** abrir junto com o Windows e restaurar padrões
+- **Keys:** shortcuts only or everything you type; which keys appear on their own (Esc, Tab, F1–F12 and Print Screen are on by default; Enter, Backspace, arrows and others can be turned on); keyboard layout (automatic, ABNT2 or US); how many combinations stay visible and for how long
+- **Appearance:** raised or flat keys, key color and opacity, text color, letter case, symbol, name or both for keys such as Shift and Enter, size, corners, animation and its duration
+- **Mouse:** a circle where you click (color, size and distance from the click), which button was used and shortcuts such as `Ctrl + Click`
+- **General:** language, start with Windows and restore defaults
 
-Teclas que dependem do layout, como o **Ç** do ABNT2, aparecem com o caractere certo, e o AltGr não gera um Ctrl fantasma. A captura não interfere nos acentos.
+Layout-dependent keys, such as the Brazilian **Ç**, show the right character, and AltGr does not produce a phantom Ctrl. Capturing keys does not interfere with accents (dead keys).
 
-## Desenvolvimento
+## Languages
 
-Pré-requisitos: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) e, no Windows, o [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) com "Desenvolvimento para desktop com C++".
+The app is available in 15 languages: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 and Bahasa Indonesia. It follows the system language by default; you can change it under **General**.
+
+## Development
+
+Requirements: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) and, on Windows, [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with "Desktop development with C++".
 
 ```bash
 npm install
-npm run app:dev     # abre o app com recarga automática
-npm run app:build   # gera .msi, -setup.exe e o .exe em src-tauri/target/release
+npm run app:dev     # opens the app with hot reload
+npm run app:build   # builds the .msi, the -setup.exe and the .exe in src-tauri/target/release
 ```
 
-`npm run dev` abre só a interface no navegador, com as teclas simuladas pela própria página: útil para mexer no visual sem compilar o Rust.
+`npm run dev` opens only the interface in the browser, with keys simulated by the page itself: handy for working on the visuals without compiling Rust.
 
-### Estrutura
+## Publishing a release
 
-```
-src/
-  settings/   janela de configurações (miniatura do monitor, painel de opções)
-  overlay/    janela transparente que mostra as teclas e o modo de ajuste na tela
-  shared/     configurações, histórico de teclas, cálculo de posição e componentes das teclas
-src-tauri/
-  src/input/  captura global (hooks nativos no Windows, rdev no macOS/Linux)
-  src/        janelas, bandeja do sistema e configurações salvas em JSON
+1. Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.
+2. Create and push the tag:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-### Publicar uma versão
+GitHub Actions builds the `.msi`, the `-setup.exe` and the portable `.exe` and attaches them to the release. Every push to `main` and every pull request also builds the installers, available under *Actions → run → Artifacts*.
 
-1. Atualize o número da versão em `package.json`, `src-tauri/Cargo.toml` e `src-tauri/tauri.conf.json`.
-2. Crie e envie a tag:
-   ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
-3. O GitHub Actions gera e anexa o `.msi`, o `-setup.exe` e o portátil na release.
-
-A cada push na `main` e em cada pull request, o workflow **Build Windows** também gera os instaladores, disponíveis em *Actions → execução → Artifacts*.
-
-## Licença
+## License
 
 MIT
