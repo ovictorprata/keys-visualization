@@ -1,4 +1,6 @@
-# Publishes a version: create and push a tag (e.g. git tag v0.2.0 && git push origin v0.2.0).
+# Publishes a version in either of two ways:
+# - Actions > Release > Run workflow, typing the version (e.g. v0.2.0): the tag is created for you
+# - or pushing a tag: git tag v0.2.0 && git push origin v0.2.0
 # The release gets the .msi, the -setup.exe installer and a portable .exe.
 name: Release
 
@@ -6,6 +8,14 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g. v0.2.0). Must match the version in tauri.conf.json.'
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.version || github.ref_name }}
 
 permissions:
   contents: write
@@ -33,8 +43,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: Keys Visualization ${{ github.ref_name }}
+          tagName: ${{ env.TAG }}
+          releaseName: Keys Visualization ${{ env.TAG }}
+          commitish: ${{ github.sha }}
           releaseBody: |
             **Install:** download the `.msi` (or the `-setup.exe`) and open it.
             **No install:** download the `-portable.exe` and run it directly.
@@ -44,11 +55,10 @@ jobs:
           prerelease: false
 
       - name: Attach portable version
-        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          name="Keys-Visualization-${{ github.ref_name }}-portable.exe"
+          name="Keys-Visualization-$TAG-portable.exe"
           cp src-tauri/target/release/keys-visualization.exe "$name"
-          gh release upload "${{ github.ref_name }}" "$name" --clobber
+          gh release upload "$TAG" "$name" --clobber
