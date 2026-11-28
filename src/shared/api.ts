@@ -139,6 +139,10 @@ export async function setPaused(paused: boolean): Promise<void> {
   await invoke('set_paused', { paused });
 }
 
+export async function setUiLanguage(lang: string): Promise<void> {
+  if (isTauri) await invoke('set_ui_language', { lang });
+}
+
 export async function getPaused(): Promise<boolean> {
   return isTauri ? invoke('get_paused') : false;
 }

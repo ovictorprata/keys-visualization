@@ -33,6 +33,24 @@ jobs:
 
       - run: npm run tauri build
 
+      # Confere se o .exe saiu com o ícone atual do projeto
+      - name: Conferir ícone do executável
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $exe = Resolve-Path 'src-tauri/target/release/keys-visualization.exe'
+          $got = [System.Drawing.Icon]::ExtractAssociatedIcon($exe).ToBitmap()
+          $ref = [System.Drawing.Bitmap]::new((Resolve-Path 'src-tauri/icons/32x32.png').Path)
+          $diff = 0
+          for ($x = 0; $x -lt 32; $x++) { for ($y = 0; $y -lt 32; $y++) {
+            $a = $got.GetPixel($x, $y); $b = $ref.GetPixel($x, $y)
+            $diff += [math]::Abs($a.R - $b.R) + [math]::Abs($a.G - $b.G) + [math]::Abs($a.B - $b.B)
+          } }
+          $avg = [math]::Round($diff / (32 * 32 * 3), 1)
+          $c = $got.GetPixel(16, 14)
+          Write-Output "::notice title=Ícone do exe::diferença média $avg; pixel central R$($c.R) G$($c.G) B$($c.B)"
+          if ($avg -gt 20) { throw "O .exe não está com o ícone atual (diferença $avg)" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: keys-visualization-windows

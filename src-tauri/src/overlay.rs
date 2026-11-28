@@ -15,14 +15,17 @@ struct Geometry {
 
 static GEOMETRY: Mutex<Option<Geometry>> = Mutex::new(None);
 
-/// Converte coordenadas da tela (px físicos) para px lógicos dentro da sobreposição.
-pub fn to_local(x: f64, y: f64) -> Option<(f64, f64)> {
-    let g = (*GEOMETRY.lock().ok()?)?;
-    let (lx, ly) = (x - g.x as f64, y - g.y as f64);
-    if lx < 0.0 || ly < 0.0 || lx >= g.width as f64 || ly >= g.height as f64 {
+/// Converte coordenadas da tela em px físicos dentro da sobreposição (macOS/Linux).
+#[cfg(not(windows))]
+pub fn to_client(app: &AppHandle, x: f64, y: f64) -> Option<(f64, f64)> {
+    let window = app.get_webview_window("overlay")?;
+    let origin = window.inner_position().ok()?;
+    let size = window.inner_size().ok()?;
+    let (lx, ly) = (x - origin.x as f64, y - origin.y as f64);
+    if lx < 0.0 || ly < 0.0 || lx >= size.width as f64 || ly >= size.height as f64 {
         return None;
     }
-    Some((lx / g.scale, ly / g.scale))
+    Some((lx, ly))
 }
 
 #[derive(Serialize)]

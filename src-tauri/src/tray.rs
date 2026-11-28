@@ -7,13 +7,15 @@ use tauri::{
 };
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
-    let open = MenuItem::with_id(app, "open", "Configurações", true, None::<&str>)?;
-    let pause = MenuItem::with_id(app, "pause", "Pausar", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Sair", true, None::<&str>)?;
+    // Textos em inglês até a interface informar o idioma (set_ui_language)
+    let text = crate::i18n::tray_text("en");
+    let open = MenuItem::with_id(app, "open", text.settings, true, None::<&str>)?;
+    let pause = MenuItem::with_id(app, "pause", text.pause, true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", text.quit, true, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let menu = Menu::with_items(app, &[&open, &pause, &separator, &quit])?;
 
-    *app.state::<crate::AppState>().pause_item.lock().unwrap() = Some(pause);
+    *app.state::<crate::AppState>().tray.lock().unwrap() = Some(crate::TrayItems { open, pause, quit });
 
     let mut builder = TrayIconBuilder::with_id("main")
         .tooltip("Keys Visualization")

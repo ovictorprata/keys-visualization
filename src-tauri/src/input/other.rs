@@ -14,14 +14,14 @@ pub fn spawn(out: Sender<Raw>) {
                 EventType::ButtonPress(b) => button(b).map(|button| Raw::Mouse {
                     down: true,
                     button,
-                    x: cursor.0,
-                    y: cursor.1,
+                    x: Some(cursor.0),
+                    y: Some(cursor.1),
                 }),
                 EventType::ButtonRelease(b) => button(b).map(|button| Raw::Mouse {
                     down: false,
                     button,
-                    x: cursor.0,
-                    y: cursor.1,
+                    x: Some(cursor.0),
+                    y: Some(cursor.1),
                 }),
                 EventType::MouseMove { x, y } => {
                     cursor = (x, y);
