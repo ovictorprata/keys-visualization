@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react';
 import './sidebar.css';
 
-/** Marca do app: uma tecla com a seta do Shift (mesmo desenho do ícone) */
+/** Marca do app: uma tecla clara em relevo (mesmo desenho do ícone) */
 function AppMark() {
   return (
-    <svg className="brand-mark" viewBox="96 64 832 896" aria-hidden>
-      <rect x="96" y="120" width="832" height="840" rx="200" fill="color-mix(in srgb, var(--primary) 70%, #000)" />
-      <rect x="96" y="64" width="832" height="800" rx="200" fill="var(--primary)" />
-      <path d="M512 262 292 494h120v170h200V494h120z" fill="none" stroke="#fff" strokeWidth="56" strokeLinejoin="round" />
+    <svg className="brand-mark" viewBox="40 40 944 944" aria-hidden>
+      <rect x="40" y="40" width="944" height="944" rx="220" fill="var(--primary)" />
+      <rect x="200" y="226" width="624" height="640" rx="130" fill="#AEB8CC" />
+      <rect x="200" y="210" width="624" height="610" rx="130" fill="#D5DBE6" />
+      <rect x="270" y="250" width="484" height="460" rx="90" fill="#FFFFFF" />
+      <rect x="452" y="600" width="120" height="28" rx="14" fill="#9AA6BC" />
     </svg>
   );
 }
