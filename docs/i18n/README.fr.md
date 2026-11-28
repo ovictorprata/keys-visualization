@@ -6,13 +6,13 @@ Affiche à l’écran les touches et raccourcis que vous utilisez, pour les enre
 
 ## Télécharger
 
-Rendez-vous dans [Releases](https://github.com/ovictorprata/keys-visualization/releases) et choisissez :
+Cliquez sur un fichier pour télécharger la dernière version, ou consultez toutes les versions dans [Releases](https://github.com/ovictorprata/keys-visualization/releases) :
 
 | Fichier | Pour qui |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Installateur Windows standard |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Installateur qui ne demande pas les droits d’administrateur |
-| `Keys-Visualization-vx.y.z-portable.exe` | Se lance directement, sans installation |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Installateur Windows standard |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Installateur qui ne demande pas les droits d’administrateur |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Se lance directement, sans installation |
 
 Nécessite Windows 10 ou 11 (utilise WebView2, fourni avec le système). L’application n’est pas encore signée numériquement, Windows peut donc afficher un avertissement SmartScreen : cliquez sur **Informations complémentaires → Exécuter quand même**.
 

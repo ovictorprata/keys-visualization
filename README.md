@@ -6,13 +6,13 @@ Shows the keys and shortcuts you press on screen, for screen recordings, classes
 
 ## Download
 
-Go to [Releases](https://github.com/ovictorprata/keys-visualization/releases) and pick one:
+Click a file to download the latest version, or see every version under [Releases](https://github.com/ovictorprata/keys-visualization/releases):
 
 | File | For |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Standard Windows installer |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Installer that does not ask for administrator permission |
-| `Keys-Visualization-vx.y.z-portable.exe` | Runs directly, without installing |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Standard Windows installer |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Installer that does not ask for administrator permission |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Runs directly, without installing |
 
 Requires Windows 10 or 11 (it uses WebView2, which ships with the system). The app is not digitally signed yet, so Windows may show a SmartScreen warning: click **More info → Run anyway**.
 

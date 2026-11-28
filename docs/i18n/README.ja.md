@@ -6,13 +6,13 @@
 
 ## ダウンロード
 
-[Releases](https://github.com/ovictorprata/keys-visualization/releases) から選んでください。
+ファイルをクリックすると最新版をダウンロードできます。すべてのバージョンは [Releases](https://github.com/ovictorprata/keys-visualization/releases) にあります。
 
 | ファイル | 用途 |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | 標準の Windows インストーラー |
-| `Keys Visualization_x.y.z_x64-setup.exe` | 管理者権限が不要なインストーラー |
-| `Keys-Visualization-vx.y.z-portable.exe` | インストールせずにそのまま実行 |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | 標準の Windows インストーラー |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | 管理者権限が不要なインストーラー |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | インストールせずにそのまま実行 |
 
 Windows 10 または 11 が必要です（システムに含まれる WebView2 を使用）。アプリはまだデジタル署名されていないため、SmartScreen の警告が表示されることがあります。**詳細情報 → 実行** をクリックしてください。
 

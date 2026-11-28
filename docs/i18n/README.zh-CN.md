@@ -6,13 +6,13 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/ovictorprata/keys-visualization/releases) 选择：
+点击文件即可下载最新版本，也可以在 [Releases](https://github.com/ovictorprata/keys-visualization/releases) 查看所有版本：
 
 | 文件 | 适用于 |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | 标准 Windows 安装程序 |
-| `Keys Visualization_x.y.z_x64-setup.exe` | 无需管理员权限的安装程序 |
-| `Keys-Visualization-vx.y.z-portable.exe` | 无需安装，直接运行 |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | 标准 Windows 安装程序 |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | 无需管理员权限的安装程序 |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | 无需安装，直接运行 |
 
 需要 Windows 10 或 11（使用系统自带的 WebView2）。应用尚未进行数字签名，Windows 可能会显示 SmartScreen 警告：点击 **更多信息 → 仍要运行**。
 

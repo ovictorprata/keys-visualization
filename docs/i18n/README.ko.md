@@ -6,13 +6,13 @@
 
 ## 다운로드
 
-[Releases](https://github.com/ovictorprata/keys-visualization/releases)에서 선택하세요.
+파일을 클릭하면 최신 버전을 내려받습니다. 모든 버전은 [Releases](https://github.com/ovictorprata/keys-visualization/releases)에서 볼 수 있습니다.
 
 | 파일 | 용도 |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | 표준 Windows 설치 프로그램 |
-| `Keys Visualization_x.y.z_x64-setup.exe` | 관리자 권한이 필요 없는 설치 프로그램 |
-| `Keys-Visualization-vx.y.z-portable.exe` | 설치 없이 바로 실행 |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | 표준 Windows 설치 프로그램 |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | 관리자 권한이 필요 없는 설치 프로그램 |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | 설치 없이 바로 실행 |
 
 Windows 10 또는 11이 필요합니다(시스템에 포함된 WebView2 사용). 아직 디지털 서명이 없어 SmartScreen 경고가 나타날 수 있습니다. **추가 정보 → 실행**을 클릭하세요.
 

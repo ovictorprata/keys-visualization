@@ -6,13 +6,13 @@ Bastığınız tuşları ve kısayolları ekranda gösterir; ekran kayıtları, 
 
 ## İndir
 
-[Releases](https://github.com/ovictorprata/keys-visualization/releases) sayfasına gidin ve seçin:
+En son sürümü indirmek için bir dosyaya tıklayın veya tüm sürümleri [Releases](https://github.com/ovictorprata/keys-visualization/releases) sayfasında görün:
 
 | Dosya | Kimin için |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Standart Windows yükleyicisi |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Yönetici izni istemeyen yükleyici |
-| `Keys-Visualization-vx.y.z-portable.exe` | Kurulum yapmadan doğrudan çalışır |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Standart Windows yükleyicisi |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Yönetici izni istemeyen yükleyici |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Kurulum yapmadan doğrudan çalışır |
 
 Windows 10 veya 11 gerektirir (sistemle gelen WebView2'yi kullanır). Uygulama henüz dijital olarak imzalı değildir; bu yüzden Windows SmartScreen uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**'a tıklayın.
 

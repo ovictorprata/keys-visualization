@@ -1,0 +1,617 @@
+{
+ "en": {
+  "intro": "Shows the keys and shortcuts you press on screen, for screen recordings, classes and presentations. Inspired by [keyviz](https://github.com/mulaRahul/keyviz) and built from scratch with a focus on visual setup: instead of typing X and Y coordinates, you **drag the keys** to where you want them.",
+  "h_download": "Download",
+  "download_intro": "Click a file to download the latest version, or see every version under [Releases]({releases}):",
+  "th_file": "File",
+  "th_for": "For",
+  "row_msi": "Standard Windows installer",
+  "row_setup": "Installer that does not ask for administrator permission",
+  "row_portable": "Runs directly, without installing",
+  "requirements": "Requires Windows 10 or 11 (it uses WebView2, which ships with the system). The app is not digitally signed yet, so Windows may show a SmartScreen warning: click **More info → Run anyway**.",
+  "h_usage": "How to use",
+  "usage": [
+   "The settings window has a side menu with **Position**, **Keys**, **Appearance**, **Mouse** and **General**.",
+   "In **Position** you see a miniature of your monitor. **Drag the keys** to place them and **pull the corners** to resize them. They snap to the edges and the center; hold **Alt** to place them freely. The arrow keys fine-tune the position.",
+   "**Adjust on the real screen** dims the screen so you can drag and resize the keys exactly where they will appear. Press Enter or Esc to finish.",
+   "Combinations with the same modifier stay together: holding `Ctrl` and pressing `K` then `E` shows a single combination. Repeating a key shows a counter in its corner.",
+   "Closing the window does not quit the app. It stays in the system tray, where you can **pause** it, open the settings or **quit**."
+  ],
+  "h_options": "Options",
+  "options": [
+   "**Keys:** shortcuts only or everything you type; which keys appear on their own (Esc, Tab, F1–F12 and Print Screen are on by default; Enter, Backspace, arrows and others can be turned on); keyboard layout (automatic, ABNT2 or US); how many combinations stay visible and for how long",
+   "**Appearance:** raised or flat keys, key color and opacity, text color, letter case, symbol, name or both for keys such as Shift and Enter, size, corners, animation and its duration",
+   "**Mouse:** a circle where you click (color, size and distance from the click), which button was used and shortcuts such as `Ctrl + Click`",
+   "**General:** language, start with Windows and restore defaults"
+  ],
+  "layout_note": "Layout-dependent keys, such as the Brazilian **Ç**, show the right character, and AltGr does not produce a phantom Ctrl. Capturing keys does not interfere with accents (dead keys).",
+  "h_languages": "Languages",
+  "languages_text": "The app is available in 15 languages: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 and Bahasa Indonesia. It follows the system language by default; you can change it under **General**.",
+  "h_dev": "Development",
+  "dev_prereq": "Requirements: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) and, on Windows, [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with \"Desktop development with C++\".",
+  "c_dev": "opens the app with hot reload",
+  "c_build": "builds the .msi, the -setup.exe and the .exe in src-tauri/target/release",
+  "dev_browser": "`npm run dev` opens only the interface in the browser, with keys simulated by the page itself: handy for working on the visuals without compiling Rust.",
+  "h_release": "Publishing a release",
+  "release_steps": [
+   "Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.",
+   "Create and push the tag:"
+  ],
+  "ci_note": "GitHub Actions builds the `.msi`, the `-setup.exe` and the portable `.exe` and attaches them to the release. Every push to `main` and every pull request also builds the installers, available under *Actions → run → Artifacts*.",
+  "h_license": "License"
+ },
+ "pt-BR": {
+  "intro": "Mostra na tela as teclas e atalhos que você pressiona, para gravações de tela, aulas e apresentações. Inspirado no [keyviz](https://github.com/mulaRahul/keyviz) e feito do zero com foco na configuração visual: em vez de digitar coordenadas X e Y, você **arrasta as teclas** para onde quer que elas apareçam.",
+  "h_download": "Baixar",
+  "download_intro": "Clique no arquivo para baixar a versão mais recente, ou veja todas as versões em [Releases]({releases}):",
+  "th_file": "Arquivo",
+  "th_for": "Para quem",
+  "row_msi": "Instalador padrão do Windows",
+  "row_setup": "Instalador que não pede permissão de administrador",
+  "row_portable": "Roda direto, sem instalar",
+  "requirements": "Requer Windows 10 ou 11 (usa o WebView2, que já vem no sistema). Como o app ainda não tem assinatura digital, o Windows pode mostrar o aviso do SmartScreen: clique em **Mais informações → Executar assim mesmo**.",
+  "h_usage": "Como usar",
+  "usage": [
+   "A janela de configurações tem um menu lateral com **Posição**, **Teclas**, **Aparência**, **Mouse** e **Geral**.",
+   "Em **Posição** aparece uma miniatura do seu monitor. **Arraste as teclas** para posicionar e **puxe os cantos** para mudar o tamanho. Elas encaixam nas bordas e no centro; segure **Alt** para soltar livre. As setas do teclado ajustam fino.",
+   "**Ajustar na tela real** escurece a tela e deixa você arrastar e redimensionar as teclas no lugar exato. Enter ou Esc concluem.",
+   "Combinações com o mesmo modificador ficam juntas: `Ctrl` segurado com `K` e depois `E` aparece como uma combinação só. Repetir a mesma tecla mostra um contador no canto dela.",
+   "Fechar a janela não encerra o app. Ele continua na bandeja do sistema, onde dá para **pausar**, abrir as configurações ou **sair**."
+  ],
+  "h_options": "Opções",
+  "options": [
+   "**Teclas:** só atalhos ou tudo que você digita; quais teclas aparecem sozinhas (Esc, Tab, F1 a F12 e Print Screen vêm ligadas; Enter, Backspace, setas e outras podem ser ligadas); layout do teclado (automático, ABNT2 ou americano); quantas combinações ficam visíveis e por quanto tempo",
+   "**Aparência:** teclas em relevo ou planas, cor e opacidade da tecla, cor do texto, maiúsculas/minúsculas, símbolo, nome ou ambos em teclas como Shift e Enter, tamanho, cantos, animação e duração",
+   "**Mouse:** círculo no clique (cor, tamanho e distância do clique), qual botão foi usado e atalhos como `Ctrl + Clique`",
+   "**Geral:** idioma, abrir junto com o Windows e restaurar padrões"
+  ],
+  "layout_note": "Teclas que dependem do layout, como o **Ç** do ABNT2, aparecem com o caractere certo, e o AltGr não gera um Ctrl fantasma. A captura não interfere nos acentos.",
+  "h_languages": "Idiomas",
+  "languages_text": "O app está disponível em 15 idiomas: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 e Bahasa Indonesia. Por padrão segue o idioma do sistema; dá para trocar em **Geral**.",
+  "h_dev": "Desenvolvimento",
+  "dev_prereq": "Pré-requisitos: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) e, no Windows, o [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) com \"Desenvolvimento para desktop com C++\".",
+  "c_dev": "abre o app com recarga automática",
+  "c_build": "gera .msi, -setup.exe e o .exe em src-tauri/target/release",
+  "dev_browser": "`npm run dev` abre só a interface no navegador, com as teclas simuladas pela própria página: útil para mexer no visual sem compilar o Rust.",
+  "h_release": "Publicar uma versão",
+  "release_steps": [
+   "Atualize o número da versão em `package.json`, `src-tauri/Cargo.toml` e `src-tauri/tauri.conf.json`.",
+   "Crie e envie a tag:"
+  ],
+  "ci_note": "O GitHub Actions gera e anexa o `.msi`, o `-setup.exe` e o `.exe` portátil na release. A cada push na `main` e em cada pull request, os instaladores também são gerados, em *Actions → execução → Artifacts*.",
+  "h_license": "Licença"
+ },
+ "es": {
+  "intro": "Muestra en pantalla las teclas y atajos que pulsas, para grabaciones de pantalla, clases y presentaciones. Inspirado en [keyviz](https://github.com/mulaRahul/keyviz) y hecho desde cero con foco en la configuración visual: en lugar de escribir coordenadas X e Y, **arrastras las teclas** adonde quieras que aparezcan.",
+  "h_download": "Descargar",
+  "download_intro": "Haz clic en un archivo para descargar la última versión, o mira todas las versiones en [Releases]({releases}):",
+  "th_file": "Archivo",
+  "th_for": "Para quién",
+  "row_msi": "Instalador estándar de Windows",
+  "row_setup": "Instalador que no pide permisos de administrador",
+  "row_portable": "Se ejecuta directamente, sin instalar",
+  "requirements": "Requiere Windows 10 u 11 (usa WebView2, que ya viene con el sistema). La aplicación aún no tiene firma digital, así que Windows puede mostrar el aviso de SmartScreen: haz clic en **Más información → Ejecutar de todas formas**.",
+  "h_usage": "Cómo usarlo",
+  "usage": [
+   "La ventana de configuración tiene un menú lateral con **Posición**, **Teclas**, **Apariencia**, **Ratón** y **General**.",
+   "En **Posición** ves una miniatura de tu monitor. **Arrastra las teclas** para colocarlas y **tira de las esquinas** para cambiar su tamaño. Se ajustan a los bordes y al centro; mantén **Alt** para colocarlas libremente. Las flechas del teclado afinan la posición.",
+   "**Ajustar en la pantalla real** oscurece la pantalla para que arrastres y redimensiones las teclas justo donde aparecerán. Enter o Esc terminan.",
+   "Las combinaciones con el mismo modificador quedan juntas: mantener `Ctrl` y pulsar `K` y luego `E` muestra una sola combinación. Repetir una tecla muestra un contador en su esquina.",
+   "Cerrar la ventana no cierra la aplicación. Sigue en la bandeja del sistema, donde puedes **pausarla**, abrir la configuración o **salir**."
+  ],
+  "h_options": "Opciones",
+  "options": [
+   "**Teclas:** solo atajos o todo lo que escribes; qué teclas aparecen solas (Esc, Tab, F1–F12 e Impr Pant vienen activadas; Enter, Retroceso, flechas y otras se pueden activar); distribución del teclado (automática, ABNT2 o estadounidense); cuántas combinaciones quedan visibles y durante cuánto tiempo",
+   "**Apariencia:** teclas en relieve o planas, color y opacidad de la tecla, color del texto, mayúsculas/minúsculas, símbolo, nombre o ambos en teclas como Shift y Enter, tamaño, esquinas, animación y su duración",
+   "**Ratón:** círculo donde haces clic (color, tamaño y distancia del clic), qué botón se usó y atajos como `Ctrl + Clic`",
+   "**General:** idioma, iniciar con Windows y restablecer valores"
+  ],
+  "layout_note": "Las teclas que dependen de la distribución, como la **Ç** brasileña, muestran el carácter correcto, y AltGr no genera un Ctrl fantasma. La captura no interfiere con los acentos (teclas muertas).",
+  "h_languages": "Idiomas",
+  "languages_text": "La aplicación está disponible en 15 idiomas: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 y Bahasa Indonesia. Por defecto sigue el idioma del sistema; puedes cambiarlo en **General**.",
+  "h_dev": "Desarrollo",
+  "dev_prereq": "Requisitos: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) y, en Windows, [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) con \"Desarrollo para el escritorio con C++\".",
+  "c_dev": "abre la aplicación con recarga automática",
+  "c_build": "genera el .msi, el -setup.exe y el .exe en src-tauri/target/release",
+  "dev_browser": "`npm run dev` abre solo la interfaz en el navegador, con teclas simuladas por la propia página: útil para trabajar en el aspecto sin compilar Rust.",
+  "h_release": "Publicar una versión",
+  "release_steps": [
+   "Actualiza la versión en `package.json`, `src-tauri/Cargo.toml` y `src-tauri/tauri.conf.json`.",
+   "Crea y envía la etiqueta:"
+  ],
+  "ci_note": "GitHub Actions genera el `.msi`, el `-setup.exe` y el `.exe` portátil y los adjunta a la release. Cada push a `main` y cada pull request también generan los instaladores, disponibles en *Actions → ejecución → Artifacts*.",
+  "h_license": "Licencia"
+ },
+ "fr": {
+  "intro": "Affiche à l’écran les touches et raccourcis que vous utilisez, pour les enregistrements d’écran, les cours et les présentations. Inspiré de [keyviz](https://github.com/mulaRahul/keyviz) et créé de zéro avec un accent sur la configuration visuelle : au lieu de saisir des coordonnées X et Y, vous **faites glisser les touches** là où vous voulez qu’elles apparaissent.",
+  "h_download": "Télécharger",
+  "download_intro": "Cliquez sur un fichier pour télécharger la dernière version, ou consultez toutes les versions dans [Releases]({releases}) :",
+  "th_file": "Fichier",
+  "th_for": "Pour qui",
+  "row_msi": "Installateur Windows standard",
+  "row_setup": "Installateur qui ne demande pas les droits d’administrateur",
+  "row_portable": "Se lance directement, sans installation",
+  "requirements": "Nécessite Windows 10 ou 11 (utilise WebView2, fourni avec le système). L’application n’est pas encore signée numériquement, Windows peut donc afficher un avertissement SmartScreen : cliquez sur **Informations complémentaires → Exécuter quand même**.",
+  "h_usage": "Utilisation",
+  "usage": [
+   "La fenêtre des paramètres a un menu latéral avec **Position**, **Touches**, **Apparence**, **Souris** et **Général**.",
+   "Dans **Position**, vous voyez une miniature de votre écran. **Faites glisser les touches** pour les placer et **tirez sur les coins** pour les redimensionner. Elles s’alignent sur les bords et le centre ; maintenez **Alt** pour les placer librement. Les flèches du clavier affinent la position.",
+   "**Ajuster sur l’écran réel** assombrit l’écran pour que vous déplaciez et redimensionniez les touches exactement là où elles apparaîtront. Entrée ou Échap pour terminer.",
+   "Les combinaisons avec le même modificateur restent ensemble : maintenir `Ctrl` puis appuyer sur `K` et `E` affiche une seule combinaison. Répéter une touche affiche un compteur dans son coin.",
+   "Fermer la fenêtre ne quitte pas l’application. Elle reste dans la zone de notification, où vous pouvez la **mettre en pause**, ouvrir les paramètres ou **quitter**."
+  ],
+  "h_options": "Options",
+  "options": [
+   "**Touches :** raccourcis seulement ou tout ce que vous tapez ; quelles touches s’affichent seules (Échap, Tab, F1–F12 et Impr. écran sont activées par défaut ; Entrée, Retour arrière, flèches et autres peuvent être activées) ; disposition du clavier (automatique, ABNT2 ou américaine) ; combien de combinaisons restent visibles et pendant combien de temps",
+   "**Apparence :** touches en relief ou plates, couleur et opacité de la touche, couleur du texte, casse, symbole, nom ou les deux pour des touches comme Maj et Entrée, taille, coins, animation et sa durée",
+   "**Souris :** un cercle là où vous cliquez (couleur, taille et écart par rapport au clic), le bouton utilisé et des raccourcis comme `Ctrl + Clic`",
+   "**Général :** langue, lancement avec Windows et valeurs par défaut"
+  ],
+  "layout_note": "Les touches qui dépendent de la disposition, comme le **Ç** brésilien, affichent le bon caractère, et AltGr ne produit pas de Ctrl fantôme. La capture n’interfère pas avec les accents (touches mortes).",
+  "h_languages": "Langues",
+  "languages_text": "L’application est disponible en 15 langues : English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 et Bahasa Indonesia. Elle suit la langue du système par défaut ; vous pouvez la changer dans **Général**.",
+  "h_dev": "Développement",
+  "dev_prereq": "Prérequis : [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) et, sous Windows, [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) avec « Développement Desktop en C++ ».",
+  "c_dev": "ouvre l’application avec rechargement automatique",
+  "c_build": "génère le .msi, le -setup.exe et le .exe dans src-tauri/target/release",
+  "dev_browser": "`npm run dev` ouvre seulement l’interface dans le navigateur, avec des touches simulées par la page : pratique pour travailler le visuel sans compiler Rust.",
+  "h_release": "Publier une version",
+  "release_steps": [
+   "Mettez à jour la version dans `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json`.",
+   "Créez et envoyez le tag :"
+  ],
+  "ci_note": "GitHub Actions génère le `.msi`, le `-setup.exe` et le `.exe` portable et les joint à la release. Chaque push sur `main` et chaque pull request génèrent aussi les installateurs, disponibles dans *Actions → exécution → Artifacts*.",
+  "h_license": "Licence"
+ },
+ "de": {
+  "intro": "Zeigt die Tasten und Tastenkürzel, die du drückst, auf dem Bildschirm an – für Bildschirmaufnahmen, Unterricht und Präsentationen. Inspiriert von [keyviz](https://github.com/mulaRahul/keyviz) und von Grund auf neu gebaut, mit Fokus auf visueller Einrichtung: Statt X- und Y-Koordinaten einzutippen, **ziehst du die Tasten** dorthin, wo sie erscheinen sollen.",
+  "h_download": "Herunterladen",
+  "download_intro": "Klicke auf eine Datei, um die neueste Version herunterzuladen, oder sieh dir alle Versionen unter [Releases]({releases}) an:",
+  "th_file": "Datei",
+  "th_for": "Wofür",
+  "row_msi": "Standard-Installationsprogramm für Windows",
+  "row_setup": "Installationsprogramm ohne Administratorrechte",
+  "row_portable": "Läuft direkt, ohne Installation",
+  "requirements": "Benötigt Windows 10 oder 11 (nutzt WebView2, das im System enthalten ist). Die App ist noch nicht digital signiert, daher kann Windows eine SmartScreen-Warnung zeigen: Klicke auf **Weitere Informationen → Trotzdem ausführen**.",
+  "h_usage": "Bedienung",
+  "usage": [
+   "Das Einstellungsfenster hat ein Seitenmenü mit **Position**, **Tasten**, **Darstellung**, **Maus** und **Allgemein**.",
+   "Unter **Position** siehst du eine Miniatur deines Monitors. **Ziehe die Tasten**, um sie zu platzieren, und **ziehe an den Ecken**, um ihre Größe zu ändern. Sie rasten an den Rändern und in der Mitte ein; halte **Alt** gedrückt, um sie frei zu platzieren. Die Pfeiltasten dienen zur Feinjustierung.",
+   "**Auf dem echten Bildschirm anpassen** dunkelt den Bildschirm ab, damit du die Tasten genau dort ziehen und skalieren kannst, wo sie erscheinen. Enter oder Esc beendet den Modus.",
+   "Kombinationen mit demselben Modifikator bleiben zusammen: `Strg` gedrückt halten und dann `K` und `E` drücken ergibt eine einzige Kombination. Wiederholte Tasten zeigen einen Zähler in ihrer Ecke.",
+   "Das Schließen des Fensters beendet die App nicht. Sie bleibt im Infobereich, wo du sie **pausieren**, die Einstellungen öffnen oder sie **beenden** kannst."
+  ],
+  "h_options": "Optionen",
+  "options": [
+   "**Tasten:** nur Tastenkürzel oder alles, was du tippst; welche Tasten einzeln erscheinen (Esc, Tab, F1–F12 und Druck sind standardmäßig an; Enter, Rücktaste, Pfeiltasten und weitere lassen sich einschalten); Tastaturlayout (automatisch, ABNT2 oder US); wie viele Kombinationen sichtbar bleiben und wie lange",
+   "**Darstellung:** erhabene oder flache Tasten, Tastenfarbe und Deckkraft, Textfarbe, Groß-/Kleinschreibung, Symbol, Name oder beides bei Tasten wie Umschalt und Enter, Größe, Ecken, Animation und ihre Dauer",
+   "**Maus:** ein Kreis an der Klickstelle (Farbe, Größe und Abstand zum Klick), welche Maustaste benutzt wurde und Kürzel wie `Strg + Klick`",
+   "**Allgemein:** Sprache, mit Windows starten und Standardwerte wiederherstellen"
+  ],
+  "layout_note": "Layoutabhängige Tasten wie das brasilianische **Ç** zeigen das richtige Zeichen, und AltGr erzeugt kein Phantom-Strg. Die Erfassung stört keine Akzente (Tottasten).",
+  "h_languages": "Sprachen",
+  "languages_text": "Die App ist in 15 Sprachen verfügbar: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 und Bahasa Indonesia. Standardmäßig folgt sie der Systemsprache; du kannst sie unter **Allgemein** ändern.",
+  "h_dev": "Entwicklung",
+  "dev_prereq": "Voraussetzungen: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) und unter Windows die [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) mit „Desktopentwicklung mit C++“.",
+  "c_dev": "öffnet die App mit automatischem Neuladen",
+  "c_build": "erstellt .msi, -setup.exe und .exe in src-tauri/target/release",
+  "dev_browser": "`npm run dev` öffnet nur die Oberfläche im Browser, mit von der Seite simulierten Tasten: praktisch, um am Aussehen zu arbeiten, ohne Rust zu kompilieren.",
+  "h_release": "Version veröffentlichen",
+  "release_steps": [
+   "Aktualisiere die Version in `package.json`, `src-tauri/Cargo.toml` und `src-tauri/tauri.conf.json`.",
+   "Erstelle den Tag und pushe ihn:"
+  ],
+  "ci_note": "GitHub Actions erstellt die `.msi`, die `-setup.exe` und die portable `.exe` und hängt sie an das Release an. Jeder Push auf `main` und jeder Pull Request erstellt ebenfalls die Installationsprogramme, zu finden unter *Actions → Ausführung → Artifacts*.",
+  "h_license": "Lizenz"
+ },
+ "it": {
+  "intro": "Mostra sullo schermo i tasti e le scorciatoie che premi, per registrazioni dello schermo, lezioni e presentazioni. Ispirato a [keyviz](https://github.com/mulaRahul/keyviz) e creato da zero con attenzione alla configurazione visiva: invece di digitare le coordinate X e Y, **trascini i tasti** dove vuoi che appaiano.",
+  "h_download": "Scarica",
+  "download_intro": "Fai clic su un file per scaricare l’ultima versione, oppure vedi tutte le versioni in [Releases]({releases}):",
+  "th_file": "File",
+  "th_for": "Per chi",
+  "row_msi": "Programma di installazione standard di Windows",
+  "row_setup": "Programma di installazione che non chiede i permessi di amministratore",
+  "row_portable": "Si avvia direttamente, senza installazione",
+  "requirements": "Richiede Windows 10 o 11 (usa WebView2, già incluso nel sistema). L’app non ha ancora una firma digitale, quindi Windows potrebbe mostrare l’avviso di SmartScreen: fai clic su **Ulteriori informazioni → Esegui comunque**.",
+  "h_usage": "Come si usa",
+  "usage": [
+   "La finestra delle impostazioni ha un menu laterale con **Posizione**, **Tasti**, **Aspetto**, **Mouse** e **Generale**.",
+   "In **Posizione** vedi una miniatura del tuo monitor. **Trascina i tasti** per posizionarli e **tira gli angoli** per ridimensionarli. Si agganciano ai bordi e al centro; tieni premuto **Alt** per posizionarli liberamente. Le frecce della tastiera regolano la posizione con precisione.",
+   "**Regola sullo schermo reale** oscura lo schermo per trascinare e ridimensionare i tasti esattamente dove appariranno. Invio o Esc per terminare.",
+   "Le combinazioni con lo stesso modificatore restano insieme: tenere premuto `Ctrl` e poi premere `K` ed `E` mostra un’unica combinazione. Ripetere un tasto mostra un contatore nel suo angolo.",
+   "Chiudere la finestra non chiude l’app. Resta nell’area di notifica, dove puoi **metterla in pausa**, aprire le impostazioni o **uscire**."
+  ],
+  "h_options": "Opzioni",
+  "options": [
+   "**Tasti:** solo scorciatoie o tutto ciò che digiti; quali tasti appaiono da soli (Esc, Tab, F1–F12 e Stamp sono attivi per impostazione predefinita; Invio, Backspace, frecce e altri si possono attivare); layout della tastiera (automatico, ABNT2 o americano); quante combinazioni restano visibili e per quanto tempo",
+   "**Aspetto:** tasti in rilievo o piatti, colore e opacità del tasto, colore del testo, maiuscole/minuscole, simbolo, nome o entrambi per tasti come Maiusc e Invio, dimensione, angoli, animazione e durata",
+   "**Mouse:** un cerchio dove fai clic (colore, dimensione e distanza dal clic), il pulsante usato e scorciatoie come `Ctrl + Clic`",
+   "**Generale:** lingua, avvio con Windows e ripristino dei valori predefiniti"
+  ],
+  "layout_note": "I tasti che dipendono dal layout, come la **Ç** brasiliana, mostrano il carattere corretto, e AltGr non genera un Ctrl fantasma. L’acquisizione non interferisce con gli accenti (tasti morti).",
+  "h_languages": "Lingue",
+  "languages_text": "L’app è disponibile in 15 lingue: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 e Bahasa Indonesia. Per impostazione predefinita segue la lingua del sistema; puoi cambiarla in **Generale**.",
+  "h_dev": "Sviluppo",
+  "dev_prereq": "Requisiti: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) e, su Windows, [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) con \"Sviluppo di applicazioni desktop con C++\".",
+  "c_dev": "apre l’app con ricaricamento automatico",
+  "c_build": "genera .msi, -setup.exe ed .exe in src-tauri/target/release",
+  "dev_browser": "`npm run dev` apre solo l’interfaccia nel browser, con tasti simulati dalla pagina stessa: utile per lavorare sull’aspetto senza compilare Rust.",
+  "h_release": "Pubblicare una versione",
+  "release_steps": [
+   "Aggiorna la versione in `package.json`, `src-tauri/Cargo.toml` e `src-tauri/tauri.conf.json`.",
+   "Crea e invia il tag:"
+  ],
+  "ci_note": "GitHub Actions genera il `.msi`, il `-setup.exe` e l’`.exe` portatile e li allega alla release. Ogni push su `main` e ogni pull request generano anche i programmi di installazione, disponibili in *Actions → esecuzione → Artifacts*.",
+  "h_license": "Licenza"
+ },
+ "nl": {
+  "intro": "Toont de toetsen en sneltoetsen die je indrukt op het scherm, voor schermopnames, lessen en presentaties. Geïnspireerd door [keyviz](https://github.com/mulaRahul/keyviz) en vanaf nul gebouwd met de nadruk op visuele instelling: in plaats van X- en Y-coördinaten in te typen, **sleep je de toetsen** naar waar je ze wilt hebben.",
+  "h_download": "Downloaden",
+  "download_intro": "Klik op een bestand om de nieuwste versie te downloaden, of bekijk alle versies onder [Releases]({releases}):",
+  "th_file": "Bestand",
+  "th_for": "Voor wie",
+  "row_msi": "Standaard Windows-installatieprogramma",
+  "row_setup": "Installatieprogramma zonder beheerdersrechten",
+  "row_portable": "Start direct, zonder installatie",
+  "requirements": "Vereist Windows 10 of 11 (gebruikt WebView2, dat bij het systeem zit). De app is nog niet digitaal ondertekend, dus Windows kan een SmartScreen-waarschuwing tonen: klik op **Meer informatie → Toch uitvoeren**.",
+  "h_usage": "Gebruik",
+  "usage": [
+   "Het instellingenvenster heeft een zijmenu met **Positie**, **Toetsen**, **Weergave**, **Muis** en **Algemeen**.",
+   "Bij **Positie** zie je een miniatuur van je beeldscherm. **Sleep de toetsen** om ze te plaatsen en **trek aan de hoeken** om de grootte te wijzigen. Ze lijnen uit op de randen en het midden; houd **Alt** ingedrukt om ze vrij te plaatsen. De pijltjestoetsen verfijnen de positie.",
+   "**Aanpassen op het echte scherm** verduistert het scherm zodat je de toetsen precies daar sleept en schaalt waar ze verschijnen. Enter of Esc om af te ronden.",
+   "Combinaties met dezelfde modificatietoets blijven samen: `Ctrl` ingedrukt houden en dan `K` en `E` indrukken toont één combinatie. Een herhaalde toets krijgt een teller in de hoek.",
+   "Het venster sluiten stopt de app niet. Hij blijft in het systeemvak, waar je hem kunt **pauzeren**, de instellingen kunt openen of kunt **afsluiten**."
+  ],
+  "h_options": "Opties",
+  "options": [
+   "**Toetsen:** alleen sneltoetsen of alles wat je typt; welke toetsen los verschijnen (Esc, Tab, F1–F12 en Print Screen staan standaard aan; Enter, Backspace, pijltjes en andere kun je aanzetten); toetsenbordindeling (automatisch, ABNT2 of VS); hoeveel combinaties zichtbaar blijven en hoe lang",
+   "**Weergave:** verhoogde of platte toetsen, toetskleur en dekking, tekstkleur, hoofdletters/kleine letters, symbool, naam of beide voor toetsen als Shift en Enter, grootte, hoeken, animatie en duur",
+   "**Muis:** een cirkel waar je klikt (kleur, grootte en afstand tot de klik), welke knop gebruikt werd en sneltoetsen als `Ctrl + Klik`",
+   "**Algemeen:** taal, starten met Windows en standaardinstellingen herstellen"
+  ],
+  "layout_note": "Toetsen die afhangen van de indeling, zoals de Braziliaanse **Ç**, tonen het juiste teken, en AltGr geeft geen spook-Ctrl. Het vastleggen stoort accenten (dode toetsen) niet.",
+  "h_languages": "Talen",
+  "languages_text": "De app is beschikbaar in 15 talen: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 en Bahasa Indonesia. Standaard volgt hij de systeemtaal; je kunt dit wijzigen onder **Algemeen**.",
+  "h_dev": "Ontwikkeling",
+  "dev_prereq": "Vereisten: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) en op Windows [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) met \"Desktopontwikkeling met C++\".",
+  "c_dev": "opent de app met automatisch herladen",
+  "c_build": "bouwt .msi, -setup.exe en .exe in src-tauri/target/release",
+  "dev_browser": "`npm run dev` opent alleen de interface in de browser, met toetsen die de pagina zelf simuleert: handig om aan het uiterlijk te werken zonder Rust te compileren.",
+  "h_release": "Een versie publiceren",
+  "release_steps": [
+   "Werk de versie bij in `package.json`, `src-tauri/Cargo.toml` en `src-tauri/tauri.conf.json`.",
+   "Maak de tag en push hem:"
+  ],
+  "ci_note": "GitHub Actions bouwt de `.msi`, de `-setup.exe` en de draagbare `.exe` en voegt ze toe aan de release. Elke push naar `main` en elke pull request bouwt ook de installatieprogramma's, te vinden onder *Actions → uitvoering → Artifacts*.",
+  "h_license": "Licentie"
+ },
+ "pl": {
+  "intro": "Pokazuje na ekranie naciskane klawisze i skróty – do nagrań ekranu, lekcji i prezentacji. Inspirowany [keyviz](https://github.com/mulaRahul/keyviz) i napisany od zera z naciskiem na wizualną konfigurację: zamiast wpisywać współrzędne X i Y, **przeciągasz klawisze** tam, gdzie mają się pojawiać.",
+  "h_download": "Pobieranie",
+  "download_intro": "Kliknij plik, aby pobrać najnowszą wersję, lub zobacz wszystkie wersje w [Releases]({releases}):",
+  "th_file": "Plik",
+  "th_for": "Dla kogo",
+  "row_msi": "Standardowy instalator Windows",
+  "row_setup": "Instalator, który nie wymaga uprawnień administratora",
+  "row_portable": "Uruchamia się bezpośrednio, bez instalacji",
+  "requirements": "Wymaga Windows 10 lub 11 (korzysta z WebView2, który jest w systemie). Aplikacja nie ma jeszcze podpisu cyfrowego, więc Windows może pokazać ostrzeżenie SmartScreen: kliknij **Więcej informacji → Uruchom mimo to**.",
+  "h_usage": "Jak używać",
+  "usage": [
+   "Okno ustawień ma menu boczne z sekcjami **Położenie**, **Klawisze**, **Wygląd**, **Mysz** i **Ogólne**.",
+   "W **Położeniu** widać miniaturę monitora. **Przeciągnij klawisze**, aby je ustawić, i **pociągnij za rogi**, aby zmienić rozmiar. Przyciągają się do krawędzi i środka; przytrzymaj **Alt**, aby ustawić je swobodnie. Strzałki na klawiaturze pozwalają na precyzyjne dopasowanie.",
+   "**Dopasuj na prawdziwym ekranie** przyciemnia ekran, aby przeciągać i skalować klawisze dokładnie tam, gdzie się pojawią. Enter lub Esc kończy.",
+   "Kombinacje z tym samym modyfikatorem pozostają razem: przytrzymanie `Ctrl` i naciśnięcie `K`, a potem `E` daje jedną kombinację. Powtórzony klawisz pokazuje licznik w rogu.",
+   "Zamknięcie okna nie wyłącza aplikacji. Pozostaje w zasobniku systemowym, gdzie można ją **wstrzymać**, otworzyć ustawienia lub **zakończyć**."
+  ],
+  "h_options": "Opcje",
+  "options": [
+   "**Klawisze:** tylko skróty lub wszystko, co piszesz; które klawisze pojawiają się osobno (Esc, Tab, F1–F12 i Print Screen są domyślnie włączone; Enter, Backspace, strzałki i inne można włączyć); układ klawiatury (automatyczny, ABNT2 lub amerykański); ile kombinacji jest widocznych i jak długo",
+   "**Wygląd:** klawisze wypukłe lub płaskie, kolor i krycie klawisza, kolor tekstu, wielkość liter, symbol, nazwa lub oba dla klawiszy takich jak Shift i Enter, rozmiar, rogi, animacja i jej czas trwania",
+   "**Mysz:** okrąg w miejscu kliknięcia (kolor, rozmiar i odległość od kliknięcia), użyty przycisk i skróty takie jak `Ctrl + Klik`",
+   "**Ogólne:** język, uruchamianie z Windows i przywracanie ustawień domyślnych"
+  ],
+  "layout_note": "Klawisze zależne od układu, jak brazylijskie **Ç**, pokazują właściwy znak, a AltGr nie tworzy fantomowego Ctrl. Przechwytywanie nie zakłóca znaków diakrytycznych (klawiszy martwych).",
+  "h_languages": "Języki",
+  "languages_text": "Aplikacja jest dostępna w 15 językach: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 i Bahasa Indonesia. Domyślnie korzysta z języka systemu; można go zmienić w sekcji **Ogólne**.",
+  "h_dev": "Rozwój",
+  "dev_prereq": "Wymagania: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) oraz w Windows [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) z pakietem „Programowanie aplikacji klasycznych w języku C++”.",
+  "c_dev": "otwiera aplikację z automatycznym przeładowaniem",
+  "c_build": "buduje .msi, -setup.exe i .exe w src-tauri/target/release",
+  "dev_browser": "`npm run dev` otwiera tylko interfejs w przeglądarce, z klawiszami symulowanymi przez stronę: wygodne do pracy nad wyglądem bez kompilowania Rusta.",
+  "h_release": "Publikowanie wersji",
+  "release_steps": [
+   "Zaktualizuj wersję w `package.json`, `src-tauri/Cargo.toml` i `src-tauri/tauri.conf.json`.",
+   "Utwórz i wypchnij tag:"
+  ],
+  "ci_note": "GitHub Actions buduje `.msi`, `-setup.exe` i przenośny `.exe` oraz dołącza je do wydania. Każdy push do `main` i każdy pull request również budują instalatory, dostępne w *Actions → uruchomienie → Artifacts*.",
+  "h_license": "Licencja"
+ },
+ "ru": {
+  "intro": "Показывает на экране нажимаемые клавиши и сочетания — для записи экрана, уроков и презентаций. Вдохновлено [keyviz](https://github.com/mulaRahul/keyviz) и написано с нуля с упором на визуальную настройку: вместо ввода координат X и Y вы **перетаскиваете клавиши** туда, где они должны появляться.",
+  "h_download": "Скачать",
+  "download_intro": "Нажмите на файл, чтобы скачать последнюю версию, или посмотрите все версии в [Releases]({releases}):",
+  "th_file": "Файл",
+  "th_for": "Для чего",
+  "row_msi": "Стандартный установщик Windows",
+  "row_setup": "Установщик без прав администратора",
+  "row_portable": "Запускается сразу, без установки",
+  "requirements": "Требуется Windows 10 или 11 (используется WebView2, входящий в систему). У приложения пока нет цифровой подписи, поэтому Windows может показать предупреждение SmartScreen: нажмите **Подробнее → Выполнить в любом случае**.",
+  "h_usage": "Как пользоваться",
+  "usage": [
+   "В окне настроек есть боковое меню: **Положение**, **Клавиши**, **Внешний вид**, **Мышь** и **Общие**.",
+   "В разделе **Положение** показана миниатюра вашего монитора. **Перетаскивайте клавиши**, чтобы разместить их, и **тяните за углы**, чтобы изменить размер. Они притягиваются к краям и центру; удерживайте **Alt** для свободного размещения. Стрелки на клавиатуре позволяют точно подстроить положение.",
+   "**Настроить на реальном экране** затемняет экран, чтобы перетаскивать и масштабировать клавиши прямо там, где они появятся. Enter или Esc завершают настройку.",
+   "Сочетания с одним модификатором остаются вместе: удерживая `Ctrl` и нажав `K`, а затем `E`, вы увидите одно сочетание. Повтор клавиши показывает счётчик в её углу.",
+   "Закрытие окна не завершает приложение. Оно остаётся в области уведомлений, где его можно **поставить на паузу**, открыть настройки или **выйти**."
+  ],
+  "h_options": "Параметры",
+  "options": [
+   "**Клавиши:** только сочетания или всё, что вы набираете; какие клавиши показываются отдельно (Esc, Tab, F1–F12 и Print Screen включены по умолчанию; Enter, Backspace, стрелки и другие можно включить); раскладка клавиатуры (автоматически, ABNT2 или США); сколько сочетаний видно одновременно и как долго",
+   "**Внешний вид:** объёмные или плоские клавиши, цвет и непрозрачность клавиш, цвет текста, регистр, символ, название или оба для клавиш вроде Shift и Enter, размер, углы, анимация и её длительность",
+   "**Мышь:** круг в месте клика (цвет, размер и смещение от клика), какая кнопка нажата и сочетания вроде `Ctrl + Клик`",
+   "**Общие:** язык, запуск вместе с Windows и восстановление настроек по умолчанию"
+  ],
+  "layout_note": "Клавиши, зависящие от раскладки, например бразильская **Ç**, показывают правильный символ, а AltGr не порождает фантомный Ctrl. Перехват не мешает вводу диакритики (мёртвым клавишам).",
+  "h_languages": "Языки",
+  "languages_text": "Приложение доступно на 15 языках: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 и Bahasa Indonesia. По умолчанию используется язык системы; его можно изменить в разделе **Общие**.",
+  "h_dev": "Разработка",
+  "dev_prereq": "Требования: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) и в Windows [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентом «Разработка классических приложений на C++».",
+  "c_dev": "запускает приложение с автоматической перезагрузкой",
+  "c_build": "собирает .msi, -setup.exe и .exe в src-tauri/target/release",
+  "dev_browser": "`npm run dev` открывает только интерфейс в браузере, клавиши симулирует сама страница: удобно работать над внешним видом без компиляции Rust.",
+  "h_release": "Публикация версии",
+  "release_steps": [
+   "Обновите версию в `package.json`, `src-tauri/Cargo.toml` и `src-tauri/tauri.conf.json`.",
+   "Создайте и отправьте тег:"
+  ],
+  "ci_note": "GitHub Actions собирает `.msi`, `-setup.exe` и портативный `.exe` и прикрепляет их к релизу. Каждый push в `main` и каждый pull request тоже собирают установщики — они доступны в *Actions → запуск → Artifacts*.",
+  "h_license": "Лицензия"
+ },
+ "uk": {
+  "intro": "Показує на екрані клавіші та сполучення, які ви натискаєте, — для запису екрана, уроків і презентацій. Натхненно [keyviz](https://github.com/mulaRahul/keyviz) і написано з нуля з акцентом на візуальне налаштування: замість введення координат X і Y ви **перетягуєте клавіші** туди, де вони мають з’являтися.",
+  "h_download": "Завантаження",
+  "download_intro": "Натисніть на файл, щоб завантажити останню версію, або перегляньте всі версії в [Releases]({releases}):",
+  "th_file": "Файл",
+  "th_for": "Для чого",
+  "row_msi": "Стандартний інсталятор Windows",
+  "row_setup": "Інсталятор без прав адміністратора",
+  "row_portable": "Запускається одразу, без встановлення",
+  "requirements": "Потрібна Windows 10 або 11 (використовується WebView2, що входить до системи). Програма ще не має цифрового підпису, тож Windows може показати попередження SmartScreen: натисніть **Докладніше → Усе одно запустити**.",
+  "h_usage": "Як користуватися",
+  "usage": [
+   "У вікні налаштувань є бічне меню: **Положення**, **Клавіші**, **Вигляд**, **Миша** і **Загальні**.",
+   "У розділі **Положення** показано мініатюру вашого монітора. **Перетягуйте клавіші**, щоб розмістити їх, і **тягніть за кути**, щоб змінити розмір. Вони прилипають до країв і центру; утримуйте **Alt**, щоб розміщувати вільно. Стрілки на клавіатурі дають змогу точно підлаштувати положення.",
+   "**Налаштувати на реальному екрані** затемнює екран, щоб перетягувати й масштабувати клавіші саме там, де вони з’являться. Enter або Esc завершують.",
+   "Сполучення з тим самим модифікатором залишаються разом: утримуючи `Ctrl` і натиснувши `K`, а потім `E`, ви побачите одне сполучення. Повтор клавіші показує лічильник у її куті.",
+   "Закриття вікна не завершує програму. Вона залишається в області сповіщень, де її можна **призупинити**, відкрити налаштування або **вийти**."
+  ],
+  "h_options": "Параметри",
+  "options": [
+   "**Клавіші:** лише сполучення або все, що ви набираєте; які клавіші показуються окремо (Esc, Tab, F1–F12 і Print Screen увімкнено за замовчуванням; Enter, Backspace, стрілки та інші можна ввімкнути); розкладка клавіатури (автоматично, ABNT2 або США); скільки сполучень видно одночасно і як довго",
+   "**Вигляд:** об’ємні або пласкі клавіші, колір і непрозорість клавіш, колір тексту, регістр, символ, назва або обидва для клавіш на кшталт Shift і Enter, розмір, кути, анімація та її тривалість",
+   "**Миша:** коло в місці кліку (колір, розмір і зсув від кліку), яку кнопку натиснуто, і сполучення на кшталт `Ctrl + Клік`",
+   "**Загальні:** мова, запуск разом із Windows і відновлення типових налаштувань"
+  ],
+  "layout_note": "Клавіші, що залежать від розкладки, як-от бразильська **Ç**, показують правильний символ, а AltGr не створює фантомний Ctrl. Перехоплення не заважає діакритиці (мертвим клавішам).",
+  "h_languages": "Мови",
+  "languages_text": "Програма доступна 15 мовами: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 і Bahasa Indonesia. За замовчуванням використовується мова системи; її можна змінити в розділі **Загальні**.",
+  "h_dev": "Розробка",
+  "dev_prereq": "Вимоги: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) і у Windows [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) з компонентом «Розробка класичних застосунків на C++».",
+  "c_dev": "запускає програму з автоматичним перезавантаженням",
+  "c_build": "збирає .msi, -setup.exe і .exe у src-tauri/target/release",
+  "dev_browser": "`npm run dev` відкриває лише інтерфейс у браузері, клавіші імітує сама сторінка: зручно працювати над виглядом без компіляції Rust.",
+  "h_release": "Публікація версії",
+  "release_steps": [
+   "Оновіть версію в `package.json`, `src-tauri/Cargo.toml` і `src-tauri/tauri.conf.json`.",
+   "Створіть і надішліть тег:"
+  ],
+  "ci_note": "GitHub Actions збирає `.msi`, `-setup.exe` і портативний `.exe` та додає їх до релізу. Кожен push у `main` і кожен pull request також збирають інсталятори — вони доступні в *Actions → запуск → Artifacts*.",
+  "h_license": "Ліцензія"
+ },
+ "tr": {
+  "intro": "Bastığınız tuşları ve kısayolları ekranda gösterir; ekran kayıtları, dersler ve sunumlar için. [keyviz](https://github.com/mulaRahul/keyviz)'den esinlenildi ve görsel ayara odaklanarak sıfırdan yazıldı: X ve Y koordinatları yazmak yerine **tuşları sürükleyerek** görünmelerini istediğiniz yere koyarsınız.",
+  "h_download": "İndir",
+  "download_intro": "En son sürümü indirmek için bir dosyaya tıklayın veya tüm sürümleri [Releases]({releases}) sayfasında görün:",
+  "th_file": "Dosya",
+  "th_for": "Kimin için",
+  "row_msi": "Standart Windows yükleyicisi",
+  "row_setup": "Yönetici izni istemeyen yükleyici",
+  "row_portable": "Kurulum yapmadan doğrudan çalışır",
+  "requirements": "Windows 10 veya 11 gerektirir (sistemle gelen WebView2'yi kullanır). Uygulama henüz dijital olarak imzalı değildir; bu yüzden Windows SmartScreen uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**'a tıklayın.",
+  "h_usage": "Kullanım",
+  "usage": [
+   "Ayarlar penceresinde **Konum**, **Tuşlar**, **Görünüm**, **Fare** ve **Genel** bölümlerinden oluşan bir yan menü vardır.",
+   "**Konum** bölümünde monitörünüzün küçük bir görüntüsü bulunur. Yerleştirmek için **tuşları sürükleyin**, boyutu değiştirmek için **köşelerden çekin**. Kenarlara ve merkeze hizalanırlar; serbestçe yerleştirmek için **Alt** tuşunu basılı tutun. Ok tuşları konumu hassas ayarlar.",
+   "**Gerçek ekranda ayarla** ekranı karartır; böylece tuşları tam görünecekleri yerde sürükleyip boyutlandırabilirsiniz. Bitirmek için Enter veya Esc.",
+   "Aynı değiştirici tuşla yapılan kombinasyonlar bir arada kalır: `Ctrl` basılıyken önce `K`, sonra `E` tuşuna basmak tek bir kombinasyon gösterir. Tekrarlanan tuşun köşesinde bir sayaç görünür.",
+   "Pencereyi kapatmak uygulamayı kapatmaz. Sistem tepsisinde kalır; oradan **duraklatabilir**, ayarları açabilir veya **çıkabilirsiniz**."
+  ],
+  "h_options": "Seçenekler",
+  "options": [
+   "**Tuşlar:** yalnızca kısayollar ya da yazdığınız her şey; hangi tuşların tek başına görüneceği (Esc, Tab, F1–F12 ve Print Screen varsayılan olarak açık; Enter, Backspace, ok tuşları ve diğerleri açılabilir); klavye düzeni (otomatik, ABNT2 veya ABD); aynı anda kaç kombinasyonun ve ne kadar süre görüneceği",
+   "**Görünüm:** kabartmalı veya düz tuşlar, tuş rengi ve opaklığı, metin rengi, büyük/küçük harf, Shift ve Enter gibi tuşlar için simge, ad veya ikisi, boyut, köşeler, animasyon ve süresi",
+   "**Fare:** tıkladığınız yerde bir daire (renk, boyut ve tıklamaya uzaklık), hangi düğmenin kullanıldığı ve `Ctrl + Tıklama` gibi kısayollar",
+   "**Genel:** dil, Windows ile başlatma ve varsayılanlara dönme"
+  ],
+  "layout_note": "Brezilya klavyesindeki **Ç** gibi düzene bağlı tuşlar doğru karakteri gösterir ve AltGr hayalet bir Ctrl üretmez. Yakalama, aksanlı karakterleri (ölü tuşları) bozmaz.",
+  "h_languages": "Diller",
+  "languages_text": "Uygulama 15 dilde kullanılabilir: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 ve Bahasa Indonesia. Varsayılan olarak sistem dilini izler; **Genel** bölümünden değiştirebilirsiniz.",
+  "h_dev": "Geliştirme",
+  "dev_prereq": "Gereksinimler: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs) ve Windows'ta \"C++ ile masaüstü geliştirme\" iş yüküyle [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).",
+  "c_dev": "uygulamayı otomatik yenilemeyle açar",
+  "c_build": "src-tauri/target/release içinde .msi, -setup.exe ve .exe oluşturur",
+  "dev_browser": "`npm run dev` yalnızca arayüzü tarayıcıda açar, tuşları sayfanın kendisi taklit eder: Rust derlemeden görünüm üzerinde çalışmak için kullanışlıdır.",
+  "h_release": "Sürüm yayınlama",
+  "release_steps": [
+   "`package.json`, `src-tauri/Cargo.toml` ve `src-tauri/tauri.conf.json` dosyalarındaki sürümü güncelleyin.",
+   "Etiketi oluşturup gönderin:"
+  ],
+  "ci_note": "GitHub Actions `.msi`, `-setup.exe` ve taşınabilir `.exe` dosyalarını oluşturup sürüme ekler. `main` dalına yapılan her push ve her pull request de yükleyicileri oluşturur; *Actions → çalıştırma → Artifacts* altında bulunur.",
+  "h_license": "Lisans"
+ },
+ "ja": {
+  "intro": "押したキーやショートカットを画面に表示します。画面録画、授業、プレゼンテーションに。[keyviz](https://github.com/mulaRahul/keyviz) に着想を得て、見た目で設定できることを重視してゼロから作りました。X と Y の座標を入力する代わりに、**キーをドラッグ**して表示したい場所に置けます。",
+  "h_download": "ダウンロード",
+  "download_intro": "ファイルをクリックすると最新版をダウンロードできます。すべてのバージョンは [Releases]({releases}) にあります。",
+  "th_file": "ファイル",
+  "th_for": "用途",
+  "row_msi": "標準の Windows インストーラー",
+  "row_setup": "管理者権限が不要なインストーラー",
+  "row_portable": "インストールせずにそのまま実行",
+  "requirements": "Windows 10 または 11 が必要です（システムに含まれる WebView2 を使用）。アプリはまだデジタル署名されていないため、SmartScreen の警告が表示されることがあります。**詳細情報 → 実行** をクリックしてください。",
+  "h_usage": "使い方",
+  "usage": [
+   "設定ウィンドウには **位置**、**キー**、**外観**、**マウス**、**一般** のサイドメニューがあります。",
+   "**位置** ではモニターの縮小表示が見られます。**キーをドラッグ**して配置し、**四隅を引っぱって**サイズを変えます。端と中央に吸着し、**Alt** を押したままにすると自由に配置できます。矢印キーで微調整できます。",
+   "**実際の画面で調整** を使うと画面が暗くなり、キーが表示される場所でそのままドラッグやサイズ変更ができます。Enter または Esc で終了します。",
+   "同じ修飾キーでの組み合わせはまとめて表示されます。`Ctrl` を押したまま `K`、続けて `E` を押すと 1 つの組み合わせになります。同じキーを繰り返すと、キーの角に回数が表示されます。",
+   "ウィンドウを閉じてもアプリは終了しません。システムトレイに残り、そこから **一時停止**、設定を開く、**終了** ができます。"
+  ],
+  "h_options": "オプション",
+  "options": [
+   "**キー：** ショートカットのみ、または入力したすべて。単独で表示するキー（Esc、Tab、F1〜F12、Print Screen は既定でオン。Enter、Backspace、矢印キーなどはオンにできます）。キーボード配列（自動、ABNT2、英語 US）。同時に表示する組み合わせの数と表示時間",
+   "**外観：** 立体またはフラットのキー、キーの色と不透明度、文字の色、大文字・小文字、Shift や Enter などのキーの記号・名前・両方、サイズ、角、アニメーションとその長さ",
+   "**マウス：** クリック位置の円（色、サイズ、クリック位置からのずれ）、押したボタンの表示、`Ctrl + クリック` などのショートカット",
+   "**一般：** 言語、Windows と同時に起動、初期設定に戻す"
+  ],
+  "layout_note": "ブラジル配列の **Ç** のような配列依存のキーも正しい文字で表示され、AltGr で余分な Ctrl が出ることもありません。キーの取得はアクセント入力（デッドキー）を妨げません。",
+  "h_languages": "言語",
+  "languages_text": "アプリは 15 の言語に対応しています：English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文、Bahasa Indonesia。既定ではシステムの言語に従い、**一般** で変更できます。",
+  "h_dev": "開発",
+  "dev_prereq": "必要なもの：[Node.js 22+](https://nodejs.org)、[Rust](https://rustup.rs)、Windows では「C++ によるデスクトップ開発」を含む [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)。",
+  "c_dev": "自動リロード付きでアプリを起動",
+  "c_build": "src-tauri/target/release に .msi、-setup.exe、.exe を作成",
+  "dev_browser": "`npm run dev` はブラウザーでインターフェイスだけを開き、キー入力はページ自体がシミュレートします。Rust をコンパイルせずに見た目を調整するときに便利です。",
+  "h_release": "リリースの公開",
+  "release_steps": [
+   "`package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` のバージョンを更新します。",
+   "タグを作成してプッシュします："
+  ],
+  "ci_note": "GitHub Actions が `.msi`、`-setup.exe`、ポータブル版 `.exe` をビルドしてリリースに添付します。`main` へのプッシュやプルリクエストのたびにもインストーラーがビルドされ、*Actions → 実行 → Artifacts* から入手できます。",
+  "h_license": "ライセンス"
+ },
+ "ko": {
+  "intro": "누르는 키와 단축키를 화면에 표시합니다. 화면 녹화, 수업, 발표에 활용하세요. [keyviz](https://github.com/mulaRahul/keyviz)에서 영감을 받아 시각적인 설정에 중점을 두고 처음부터 만들었습니다. X, Y 좌표를 입력하는 대신 **키를 끌어서** 원하는 위치에 놓으면 됩니다.",
+  "h_download": "다운로드",
+  "download_intro": "파일을 클릭하면 최신 버전을 내려받습니다. 모든 버전은 [Releases]({releases})에서 볼 수 있습니다.",
+  "th_file": "파일",
+  "th_for": "용도",
+  "row_msi": "표준 Windows 설치 프로그램",
+  "row_setup": "관리자 권한이 필요 없는 설치 프로그램",
+  "row_portable": "설치 없이 바로 실행",
+  "requirements": "Windows 10 또는 11이 필요합니다(시스템에 포함된 WebView2 사용). 아직 디지털 서명이 없어 SmartScreen 경고가 나타날 수 있습니다. **추가 정보 → 실행**을 클릭하세요.",
+  "h_usage": "사용 방법",
+  "usage": [
+   "설정 창에는 **위치**, **키**, **모양**, **마우스**, **일반** 메뉴가 옆에 있습니다.",
+   "**위치**에서는 모니터의 축소 화면을 볼 수 있습니다. **키를 끌어** 배치하고 **모서리를 당겨** 크기를 바꾸세요. 가장자리와 가운데에 맞춰지며, **Alt**를 누르고 있으면 자유롭게 놓을 수 있습니다. 화살표 키로 위치를 미세 조정할 수 있습니다.",
+   "**실제 화면에서 조정**을 누르면 화면이 어두워지고, 키가 나타날 바로 그 자리에서 끌고 크기를 바꿀 수 있습니다. Enter 또는 Esc로 마칩니다.",
+   "같은 보조 키로 누른 조합은 함께 묶입니다. `Ctrl`을 누른 채 `K`, 이어서 `E`를 누르면 하나의 조합으로 표시됩니다. 같은 키를 반복하면 키 모서리에 횟수가 표시됩니다.",
+   "창을 닫아도 앱은 종료되지 않습니다. 시스템 트레이에 남아 있으며, 거기서 **일시 정지**, 설정 열기, **종료**를 할 수 있습니다."
+  ],
+  "h_options": "옵션",
+  "options": [
+   "**키:** 단축키만 또는 입력하는 모든 것, 단독으로 표시할 키(Esc, Tab, F1~F12, Print Screen은 기본으로 켜짐. Enter, Backspace, 화살표 키 등은 켤 수 있음), 키보드 배열(자동, ABNT2, 미국식), 동시에 표시할 조합 수와 표시 시간",
+   "**모양:** 입체 또는 평면 키, 키 색상과 불투명도, 글자 색상, 대소문자, Shift와 Enter 같은 키의 기호·이름·둘 다, 크기, 모서리, 애니메이션과 길이",
+   "**마우스:** 클릭한 위치의 원(색상, 크기, 클릭 위치와의 간격), 누른 버튼 표시, `Ctrl + 클릭` 같은 단축키",
+   "**일반:** 언어, Windows 시작 시 실행, 기본값 복원"
+  ],
+  "layout_note": "브라질 배열의 **Ç**처럼 배열에 따라 달라지는 키도 올바른 문자로 표시되며, AltGr이 가짜 Ctrl을 만들지 않습니다. 키 캡처는 악센트 입력(데드 키)을 방해하지 않습니다.",
+  "h_languages": "언어",
+  "languages_text": "앱은 15개 언어를 지원합니다: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文, Bahasa Indonesia. 기본적으로 시스템 언어를 따르며 **일반**에서 바꿀 수 있습니다.",
+  "h_dev": "개발",
+  "dev_prereq": "필요 항목: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs), Windows에서는 \"C++를 사용한 데스크톱 개발\"이 포함된 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).",
+  "c_dev": "자동 새로 고침으로 앱 실행",
+  "c_build": "src-tauri/target/release에 .msi, -setup.exe, .exe 생성",
+  "dev_browser": "`npm run dev`는 브라우저에서 인터페이스만 열고 키 입력은 페이지가 직접 흉내 냅니다. Rust를 컴파일하지 않고 화면을 다듬을 때 편리합니다.",
+  "h_release": "버전 배포",
+  "release_steps": [
+   "`package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`의 버전을 업데이트합니다.",
+   "태그를 만들고 푸시합니다:"
+  ],
+  "ci_note": "GitHub Actions가 `.msi`, `-setup.exe`, 포터블 `.exe`를 빌드해 릴리스에 첨부합니다. `main`에 푸시하거나 풀 리퀘스트를 열 때마다 설치 프로그램이 빌드되며 *Actions → 실행 → Artifacts*에서 받을 수 있습니다.",
+  "h_license": "라이선스"
+ },
+ "zh-CN": {
+  "intro": "在屏幕上显示你按下的按键和快捷键，适用于屏幕录制、课程和演示。灵感来自 [keyviz](https://github.com/mulaRahul/keyviz)，从零开始开发，注重可视化设置：无需输入 X、Y 坐标，只要**拖动按键**到想要显示的位置即可。",
+  "h_download": "下载",
+  "download_intro": "点击文件即可下载最新版本，也可以在 [Releases]({releases}) 查看所有版本：",
+  "th_file": "文件",
+  "th_for": "适用于",
+  "row_msi": "标准 Windows 安装程序",
+  "row_setup": "无需管理员权限的安装程序",
+  "row_portable": "无需安装，直接运行",
+  "requirements": "需要 Windows 10 或 11（使用系统自带的 WebView2）。应用尚未进行数字签名，Windows 可能会显示 SmartScreen 警告：点击 **更多信息 → 仍要运行**。",
+  "h_usage": "使用方法",
+  "usage": [
+   "设置窗口有一个侧边菜单：**位置**、**按键**、**外观**、**鼠标**和**通用**。",
+   "在**位置**中可以看到显示器的缩略图。**拖动按键**进行摆放，**拖动四角**调整大小。按键会吸附到边缘和中心；按住 **Alt** 可自由摆放。方向键可微调位置。",
+   "**在实际屏幕上调整**会使屏幕变暗，让你在按键实际出现的位置直接拖动和调整大小。按 Enter 或 Esc 结束。",
+   "使用同一修饰键的组合会合并显示：按住 `Ctrl` 后依次按 `K`、`E`，只显示一个组合。重复按同一个键时，键角会显示次数。",
+   "关闭窗口不会退出应用。它会留在系统托盘中，可以在那里**暂停**、打开设置或**退出**。"
+  ],
+  "h_options": "选项",
+  "options": [
+   "**按键：** 仅快捷键或输入的所有内容；单独显示哪些按键（Esc、Tab、F1–F12 和 Print Screen 默认开启；Enter、Backspace、方向键等可以开启）；键盘布局（自动、ABNT2 或美式）；同时显示几个组合以及显示多久",
+   "**外观：** 立体或扁平按键、按键颜色和不透明度、文字颜色、大小写、Shift 和 Enter 等按键显示符号、名称或两者、大小、圆角、动画及其时长",
+   "**鼠标：** 在点击处显示圆圈（颜色、大小和与点击位置的距离）、显示所按的鼠标键，以及 `Ctrl + 点击` 等快捷操作",
+   "**通用：** 语言、随 Windows 启动、恢复默认设置"
+  ],
+  "layout_note": "依赖布局的按键（例如巴西键盘的 **Ç**）会显示正确的字符，AltGr 也不会产生多余的 Ctrl。按键捕获不会影响重音字符（死键）的输入。",
+  "h_languages": "语言",
+  "languages_text": "应用支持 15 种语言：English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文 和 Bahasa Indonesia。默认跟随系统语言，可在**通用**中更改。",
+  "h_dev": "开发",
+  "dev_prereq": "环境要求：[Node.js 22+](https://nodejs.org)、[Rust](https://rustup.rs)，Windows 上还需安装包含“使用 C++ 的桌面开发”的 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)。",
+  "c_dev": "以自动重载方式启动应用",
+  "c_build": "在 src-tauri/target/release 中生成 .msi、-setup.exe 和 .exe",
+  "dev_browser": "`npm run dev` 只在浏览器中打开界面，按键由页面自身模拟：无需编译 Rust 即可调整外观。",
+  "h_release": "发布版本",
+  "release_steps": [
+   "更新 `package.json`、`src-tauri/Cargo.toml` 和 `src-tauri/tauri.conf.json` 中的版本号。",
+   "创建并推送标签："
+  ],
+  "ci_note": "GitHub Actions 会构建 `.msi`、`-setup.exe` 和便携版 `.exe` 并附加到 Release。每次推送到 `main` 和每个拉取请求也会构建安装程序，可在 *Actions → 运行 → Artifacts* 中获取。",
+  "h_license": "许可证"
+ },
+ "id": {
+  "intro": "Menampilkan tombol dan pintasan yang Anda tekan di layar, untuk rekaman layar, kelas, dan presentasi. Terinspirasi dari [keyviz](https://github.com/mulaRahul/keyviz) dan dibuat dari nol dengan fokus pada pengaturan visual: alih-alih mengetik koordinat X dan Y, Anda cukup **menyeret tombol** ke tempat yang diinginkan.",
+  "h_download": "Unduh",
+  "download_intro": "Klik berkas untuk mengunduh versi terbaru, atau lihat semua versi di [Releases]({releases}):",
+  "th_file": "Berkas",
+  "th_for": "Untuk",
+  "row_msi": "Penginstal Windows standar",
+  "row_setup": "Penginstal yang tidak meminta izin administrator",
+  "row_portable": "Langsung berjalan, tanpa instalasi",
+  "requirements": "Memerlukan Windows 10 atau 11 (menggunakan WebView2 yang sudah ada di sistem). Aplikasi belum ditandatangani secara digital, jadi Windows mungkin menampilkan peringatan SmartScreen: klik **Info selengkapnya → Tetap jalankan**.",
+  "h_usage": "Cara pakai",
+  "usage": [
+   "Jendela pengaturan memiliki menu samping berisi **Posisi**, **Tombol**, **Tampilan**, **Mouse**, dan **Umum**.",
+   "Di **Posisi** Anda melihat miniatur monitor. **Seret tombol** untuk menempatkannya dan **tarik sudutnya** untuk mengubah ukuran. Tombol menempel ke tepi dan tengah; tahan **Alt** untuk menaruhnya dengan bebas. Tombol panah menyetel posisi dengan halus.",
+   "**Atur di layar sebenarnya** meredupkan layar agar Anda bisa menyeret dan mengubah ukuran tombol tepat di tempat munculnya. Tekan Enter atau Esc untuk selesai.",
+   "Kombinasi dengan pengubah yang sama tetap bersama: menahan `Ctrl` lalu menekan `K` dan `E` menampilkan satu kombinasi. Tombol yang diulang menampilkan penghitung di sudutnya.",
+   "Menutup jendela tidak menutup aplikasi. Aplikasi tetap di baki sistem, tempat Anda bisa **menjeda**, membuka pengaturan, atau **keluar**."
+  ],
+  "h_options": "Opsi",
+  "options": [
+   "**Tombol:** hanya pintasan atau semua yang Anda ketik; tombol mana yang tampil sendiri (Esc, Tab, F1–F12, dan Print Screen aktif secara bawaan; Enter, Backspace, panah, dan lainnya bisa diaktifkan); tata letak keyboard (otomatis, ABNT2, atau AS); berapa kombinasi yang terlihat dan berapa lama",
+   "**Tampilan:** tombol timbul atau datar, warna dan opasitas tombol, warna teks, huruf besar/kecil, simbol, nama, atau keduanya untuk tombol seperti Shift dan Enter, ukuran, sudut, animasi, dan durasinya",
+   "**Mouse:** lingkaran di tempat Anda mengklik (warna, ukuran, dan jarak dari klik), tombol yang dipakai, dan pintasan seperti `Ctrl + Klik`",
+   "**Umum:** bahasa, mulai bersama Windows, dan kembalikan ke bawaan"
+  ],
+  "layout_note": "Tombol yang bergantung pada tata letak, seperti **Ç** pada keyboard Brasil, menampilkan karakter yang benar, dan AltGr tidak menghasilkan Ctrl palsu. Penangkapan tombol tidak mengganggu aksen (dead key).",
+  "h_languages": "Bahasa",
+  "languages_text": "Aplikasi tersedia dalam 15 bahasa: English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, 日本語, 한국어, 简体中文, dan Bahasa Indonesia. Secara bawaan mengikuti bahasa sistem; Anda bisa mengubahnya di **Umum**.",
+  "h_dev": "Pengembangan",
+  "dev_prereq": "Kebutuhan: [Node.js 22+](https://nodejs.org), [Rust](https://rustup.rs), dan di Windows [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) dengan \"Desktop development with C++\".",
+  "c_dev": "membuka aplikasi dengan muat ulang otomatis",
+  "c_build": "membuat .msi, -setup.exe, dan .exe di src-tauri/target/release",
+  "dev_browser": "`npm run dev` hanya membuka antarmuka di peramban, dengan tombol yang disimulasikan oleh halaman itu sendiri: praktis untuk mengerjakan tampilan tanpa mengompilasi Rust.",
+  "h_release": "Menerbitkan versi",
+  "release_steps": [
+   "Perbarui versi di `package.json`, `src-tauri/Cargo.toml`, dan `src-tauri/tauri.conf.json`.",
+   "Buat dan kirim tag:"
+  ],
+  "ci_note": "GitHub Actions membuat `.msi`, `-setup.exe`, dan `.exe` portabel lalu melampirkannya ke rilis. Setiap push ke `main` dan setiap pull request juga membuat penginstal, tersedia di *Actions → eksekusi → Artifacts*.",
+  "h_license": "Lisensi"
+ }
+}

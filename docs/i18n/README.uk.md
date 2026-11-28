@@ -6,13 +6,13 @@
 
 ## Завантаження
 
-Відкрийте [Releases](https://github.com/ovictorprata/keys-visualization/releases) і виберіть:
+Натисніть на файл, щоб завантажити останню версію, або перегляньте всі версії в [Releases](https://github.com/ovictorprata/keys-visualization/releases):
 
 | Файл | Для чого |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Стандартний інсталятор Windows |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Інсталятор без прав адміністратора |
-| `Keys-Visualization-vx.y.z-portable.exe` | Запускається одразу, без встановлення |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Стандартний інсталятор Windows |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Інсталятор без прав адміністратора |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Запускається одразу, без встановлення |
 
 Потрібна Windows 10 або 11 (використовується WebView2, що входить до системи). Програма ще не має цифрового підпису, тож Windows може показати попередження SmartScreen: натисніть **Докладніше → Усе одно запустити**.
 

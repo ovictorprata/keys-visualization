@@ -6,13 +6,13 @@ Mostra na tela as teclas e atalhos que você pressiona, para gravações de tela
 
 ## Baixar
 
-Vá em [Releases](https://github.com/ovictorprata/keys-visualization/releases) e escolha:
+Clique no arquivo para baixar a versão mais recente, ou veja todas as versões em [Releases](https://github.com/ovictorprata/keys-visualization/releases):
 
 | Arquivo | Para quem |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Instalador padrão do Windows |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Instalador que não pede permissão de administrador |
-| `Keys-Visualization-vx.y.z-portable.exe` | Roda direto, sem instalar |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Instalador padrão do Windows |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Instalador que não pede permissão de administrador |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Roda direto, sem instalar |
 
 Requer Windows 10 ou 11 (usa o WebView2, que já vem no sistema). Como o app ainda não tem assinatura digital, o Windows pode mostrar o aviso do SmartScreen: clique em **Mais informações → Executar assim mesmo**.
 

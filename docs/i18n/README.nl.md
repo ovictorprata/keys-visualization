@@ -6,13 +6,13 @@ Toont de toetsen en sneltoetsen die je indrukt op het scherm, voor schermopnames
 
 ## Downloaden
 
-Ga naar [Releases](https://github.com/ovictorprata/keys-visualization/releases) en kies:
+Klik op een bestand om de nieuwste versie te downloaden, of bekijk alle versies onder [Releases](https://github.com/ovictorprata/keys-visualization/releases):
 
 | Bestand | Voor wie |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Standaard Windows-installatieprogramma |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Installatieprogramma zonder beheerdersrechten |
-| `Keys-Visualization-vx.y.z-portable.exe` | Start direct, zonder installatie |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Standaard Windows-installatieprogramma |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Installatieprogramma zonder beheerdersrechten |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Start direct, zonder installatie |
 
 Vereist Windows 10 of 11 (gebruikt WebView2, dat bij het systeem zit). De app is nog niet digitaal ondertekend, dus Windows kan een SmartScreen-waarschuwing tonen: klik op **Meer informatie → Toch uitvoeren**.
 

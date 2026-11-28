@@ -47,18 +47,22 @@ jobs:
           releaseName: Keys Visualization ${{ env.TAG }}
           commitish: ${{ github.sha }}
           releaseBody: |
-            **Install:** download the `.msi` (or the `-setup.exe`) and open it.
-            **No install:** download the `-portable.exe` and run it directly.
+            **Install:** download `KeysVisualization.msi` (or `KeysVisualization-Setup.exe`) and open it.
+            **No install:** download `KeysVisualization-Portable.exe` and run it directly.
 
             The app lives in the system tray, next to the clock. Available in 15 languages.
           releaseDraft: false
           prerelease: false
 
-      - name: Attach portable version
+      # Nomes fixos: os links do README (releases/latest/download/...) nunca mudam
+      - name: Attach files with fixed names
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          name="Keys-Visualization-$TAG-portable.exe"
-          cp src-tauri/target/release/keys-visualization.exe "$name"
-          gh release upload "$TAG" "$name" --clobber
+          set -euo pipefail
+          mkdir -p fixed
+          cp src-tauri/target/release/bundle/msi/*.msi fixed/KeysVisualization.msi
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe fixed/KeysVisualization-Setup.exe
+          cp src-tauri/target/release/keys-visualization.exe fixed/KeysVisualization-Portable.exe
+          gh release upload "$TAG" fixed/* --clobber

@@ -6,13 +6,13 @@ Menampilkan tombol dan pintasan yang Anda tekan di layar, untuk rekaman layar, k
 
 ## Unduh
 
-Buka [Releases](https://github.com/ovictorprata/keys-visualization/releases) lalu pilih:
+Klik berkas untuk mengunduh versi terbaru, atau lihat semua versi di [Releases](https://github.com/ovictorprata/keys-visualization/releases):
 
 | Berkas | Untuk |
 | --- | --- |
-| `Keys Visualization_x.y.z_x64_en-US.msi` | Penginstal Windows standar |
-| `Keys Visualization_x.y.z_x64-setup.exe` | Penginstal yang tidak meminta izin administrator |
-| `Keys-Visualization-vx.y.z-portable.exe` | Langsung berjalan, tanpa instalasi |
+| [`KeysVisualization.msi`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization.msi) | Penginstal Windows standar |
+| [`KeysVisualization-Setup.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Setup.exe) | Penginstal yang tidak meminta izin administrator |
+| [`KeysVisualization-Portable.exe`](https://github.com/ovictorprata/keys-visualization/releases/latest/download/KeysVisualization-Portable.exe) | Langsung berjalan, tanpa instalasi |
 
 Memerlukan Windows 10 atau 11 (menggunakan WebView2 yang sudah ada di sistem). Aplikasi belum ditandatangani secara digital, jadi Windows mungkin menampilkan peringatan SmartScreen: klik **Info selengkapnya → Tetap jalankan**.
 
