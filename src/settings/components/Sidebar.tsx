@@ -2,15 +2,20 @@ import type { ReactNode } from 'react';
 import { useI18n } from '../../shared/i18n';
 import './sidebar.css';
 
-/** Marca do app: uma tecla clara em relevo (mesmo desenho do ícone) */
+/** Marca do app: tecla clara com um V e sombra só embaixo (mesmo desenho do ícone) */
 function AppMark() {
   return (
-    <svg className="brand-mark" viewBox="40 40 944 944" aria-hidden>
-      <rect x="40" y="40" width="944" height="944" rx="220" fill="var(--primary)" />
-      <rect x="200" y="226" width="624" height="640" rx="130" fill="#AEB8CC" />
-      <rect x="200" y="210" width="624" height="610" rx="130" fill="#D5DBE6" />
-      <rect x="270" y="250" width="484" height="460" rx="90" fill="#FFFFFF" />
-      <rect x="452" y="600" width="120" height="28" rx="14" fill="#9AA6BC" />
+    <svg className="brand-mark" viewBox="96 76 832 872" aria-hidden>
+      <rect x="104" y="164" width="816" height="776" rx="180" fill="#A9B1BF" />
+      <rect x="104" y="84" width="816" height="776" rx="180" fill="#FFFFFF" stroke="#D2D7E0" strokeWidth="16" />
+      <path
+        d="M362 318 512 646 662 318"
+        fill="none"
+        stroke="#2A2F3A"
+        strokeWidth="104"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
