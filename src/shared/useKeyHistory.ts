@@ -174,7 +174,9 @@ export function useKeyHistory(settings: Settings | null) {
       if (ev.type === 'mouse') {
         if (!ev.down) return;
         if (s.showClicks && ev.x != null && ev.y != null) {
-          const ripple = { key: ++seq.current, x: ev.x, y: ev.y, button: ev.button };
+          // O backend manda px físicos; a página trabalha em px da escala da tela
+          const dpr = window.devicePixelRatio || 1;
+          const ripple = { key: ++seq.current, x: ev.x / dpr, y: ev.y / dpr, button: ev.button };
           setRipples((r) => [...r, ripple]);
           window.setTimeout(() => setRipples((r) => r.filter((x) => x !== ripple)), RIPPLE_MS);
         }

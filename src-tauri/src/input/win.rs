@@ -9,13 +9,17 @@ use std::sync::{
     mpsc::{self, Sender},
     OnceLock,
 };
-use windows_sys::Win32::Foundation::{LPARAM, LRESULT, POINT, WPARAM};
+use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows_sys::Win32::Graphics::Gdi::ScreenToClient;
+use windows_sys::Win32::UI::HiDpi::{
+    SetThreadDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyboardLayout, MapVirtualKeyExW, MAPVK_VK_TO_CHAR,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, DispatchMessageW, GetForegroundWindow, GetMessageW, GetPhysicalCursorPos,
+    CallNextHookEx, DispatchMessageW, GetClientRect, GetForegroundWindow, GetMessageW, GetPhysicalCursorPos,
     GetWindowThreadProcessId,
     SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, HC_ACTION, KBDLLHOOKSTRUCT,
     LLKHF_EXTENDED, MSG, MSLLHOOKSTRUCT, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_KEYDOWN, WM_KEYUP,
@@ -31,15 +35,24 @@ enum Hooked {
 
 static HOOK_TX: OnceLock<Sender<Hooked>> = OnceLock::new();
 
-pub fn spawn(out: Sender<Raw>) {
+/// Todas as coordenadas desta captura em pixels físicos, como a janela da sobreposição
+fn physical_pixels() {
+    unsafe {
+        SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    }
+}
+
+/// `overlay`: HWND da sobreposição, para converter o clique em coordenadas dela
+pub fn spawn(out: Sender<Raw>, overlay: Option<isize>) {
     let (tx, rx) = mpsc::channel::<Hooked>();
     if HOOK_TX.set(tx).is_err() {
         return;
     }
 
     std::thread::spawn(move || {
+        physical_pixels();
         for event in rx {
-            if let Some(raw) = convert(event) {
+            if let Some(raw) = convert(event, overlay) {
                 if out.send(raw).is_err() {
                     break;
                 }
@@ -48,6 +61,7 @@ pub fn spawn(out: Sender<Raw>) {
     });
 
     std::thread::spawn(|| unsafe {
+        physical_pixels();
         let module = GetModuleHandleW(std::ptr::null());
         let keyboard = SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard_proc), module, 0);
         let mouse = SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), module, 0);
@@ -118,7 +132,7 @@ unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) 
     CallNextHookEx(std::ptr::null_mut(), code, wparam, lparam)
 }
 
-fn convert(event: Hooked) -> Option<Raw> {
+fn convert(event: Hooked, overlay: Option<isize>) -> Option<Raw> {
     match event {
         Hooked::Key { down, vk, scan, extended } => {
             // No ABNT2, o AltGr manda um Ctrl esquerdo "fantasma" (scan 0x21D) antes do Alt direito
@@ -128,16 +142,39 @@ fn convert(event: Hooked) -> Option<Raw> {
             let (id, label) = key_id(vk, extended);
             Some(Raw::Key { down, id, label })
         }
-        Hooked::Mouse { down, button, x, y } => Some(Raw::Mouse {
-            down,
-            button,
-            x: x as f64,
-            y: y as f64,
-        }),
+        Hooked::Mouse { down, button, x, y } => {
+            let local = overlay.and_then(|hwnd| client_point(hwnd, x, y));
+            Some(Raw::Mouse {
+                down,
+                button,
+                x: local.map(|p| p.0),
+                y: local.map(|p| p.1),
+            })
+        }
         Hooked::Wheel { dx, dy } => Some(Raw::Wheel {
             dx: dx as f64,
             dy: dy as f64,
         }),
+    }
+}
+
+/// Ponto da tela convertido pelo próprio Windows para dentro da sobreposição (px físicos).
+/// None se o clique foi fora dela (outro monitor).
+fn client_point(hwnd: isize, x: i32, y: i32) -> Option<(f64, f64)> {
+    unsafe {
+        let hwnd = hwnd as HWND;
+        let mut point = POINT { x, y };
+        if ScreenToClient(hwnd, &mut point) == 0 {
+            return None;
+        }
+        let mut rect: RECT = std::mem::zeroed();
+        if GetClientRect(hwnd, &mut rect) == 0 {
+            return None;
+        }
+        if point.x < 0 || point.y < 0 || point.x >= rect.right || point.y >= rect.bottom {
+            return None;
+        }
+        Some((point.x as f64, point.y as f64))
     }
 }
 

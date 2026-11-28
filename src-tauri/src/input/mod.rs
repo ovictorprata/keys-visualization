@@ -3,13 +3,17 @@
 use serde::Serialize;
 use std::sync::mpsc;
 use tauri::{AppHandle, Emitter};
+#[cfg(windows)]
+use tauri::Manager;
 
 #[cfg(not(windows))]
 mod other;
 #[cfg(windows)]
 mod win;
 
-/// Evento bruto vindo do sistema (coordenadas do mouse em px físicos da tela)
+/// Evento bruto vindo do sistema.
+/// No Windows, x/y do mouse já chegam em px físicos dentro da sobreposição;
+/// nos outros sistemas, em px físicos da tela.
 pub enum Raw {
     Key {
         down: bool,
@@ -19,8 +23,8 @@ pub enum Raw {
     Mouse {
         down: bool,
         button: &'static str,
-        x: f64,
-        y: f64,
+        x: Option<f64>,
+        y: Option<f64>,
     },
     Wheel {
         dx: f64,
@@ -52,7 +56,13 @@ pub fn start(app: AppHandle) {
     let (tx, rx) = mpsc::channel::<Raw>();
 
     #[cfg(windows)]
-    win::spawn(tx);
+    {
+        let overlay = app
+            .get_webview_window("overlay")
+            .and_then(|w| w.hwnd().ok())
+            .map(|h| h.0 as isize);
+        win::spawn(tx, overlay);
+    }
     #[cfg(not(windows))]
     other::spawn(tx);
 
@@ -64,7 +74,11 @@ pub fn start(app: AppHandle) {
             let event = match raw {
                 Raw::Key { down, id, label } => InputEvent::Key { down, id, label },
                 Raw::Mouse { down, button, x, y } => {
-                    let local = crate::overlay::to_local(&app, x, y);
+                    // px físicos dentro da sobreposição; a página divide pela escala da tela
+                    #[cfg(windows)]
+                    let local = x.zip(y);
+                    #[cfg(not(windows))]
+                    let local = x.zip(y).and_then(|(x, y)| crate::overlay::to_client(&app, x, y));
                     InputEvent::Mouse {
                         down,
                         button,
