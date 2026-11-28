@@ -8,6 +8,8 @@ export type Animation = 'pop' | 'slide' | 'fade' | 'none';
 export type TextCase = 'upper' | 'title' | 'lower';
 /** Como mostrar teclas que têm símbolo (Shift, Enter, Win...) */
 export type KeyLabel = 'symbol' | 'name' | 'both';
+/** Cor do mouse pequeno que indica o botão clicado */
+export type GlyphTheme = 'dark' | 'light';
 export type AlignX = 'left' | 'center' | 'right';
 export type AlignY = 'top' | 'middle' | 'bottom';
 
@@ -46,6 +48,7 @@ export interface Settings {
   // Mouse
   showClicks: boolean;
   showClickButton: boolean;
+  clickGlyph: GlyphTheme;
   clickColor: string;
   clickSize: number;
   /** Deslocamento do círculo em relação ao ponto do clique, em px */
@@ -95,6 +98,7 @@ export const DEFAULT_SETTINGS: Settings = {
   animationMs: 200,
   showClicks: true,
   showClickButton: true,
+  clickGlyph: 'dark',
   clickColor: '#F5C518',
   clickSize: 40,
   clickOffsetX: 0,
@@ -145,6 +149,7 @@ export function normalizeSettings(raw: unknown): Settings {
     animationMs: num(r.animationMs, 80, 1000, d.animationMs),
     showClicks: bool(r.showClicks, d.showClicks),
     showClickButton: bool(r.showClickButton, d.showClickButton),
+    clickGlyph: pick(r.clickGlyph, ['dark', 'light'] as const, d.clickGlyph),
     clickColor: color(r.clickColor, d.clickColor),
     clickSize: num(r.clickSize, 20, 90, d.clickSize),
     clickOffsetX: num(r.clickOffsetX, -80, 80, d.clickOffsetX),

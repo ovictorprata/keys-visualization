@@ -50,6 +50,10 @@
 .mouse-glyph .mouse-wheel { fill: rgba(255, 255, 255, 0.35); }
 .mouse-glyph [data-on] { fill: var(--kv-click); }
 .mouse-glyph .mouse-lines { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.mouse-glyph[data-theme='light'] .mouse-body { fill: rgba(255, 255, 255, 0.95); stroke: #1c1e23; }
+.mouse-glyph[data-theme='light'] .mouse-lines { stroke: #1c1e23; }
+.mouse-glyph[data-theme='light'] .mouse-wheel { fill: rgba(28, 30, 35, 0.3); }
+.mouse-glyph[data-theme='light'] [data-on] { fill: var(--kv-click); }
 .mouse-glyph .mouse-side { fill: none; stroke: var(--kv-click); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .click[data-still] .ripple,

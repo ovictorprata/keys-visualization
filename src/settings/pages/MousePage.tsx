@@ -3,7 +3,7 @@ import { keyVars } from '../../shared/components/KeyStack';
 import { useI18n } from '../../shared/i18n';
 import { CLICK_COLORS } from '../../shared/settings';
 import { Group, Page, Preview, Row } from '../components/Page';
-import { Slider, Swatches, Switch } from '../components/controls';
+import { Segmented, Slider, Swatches, Switch } from '../components/controls';
 import type { PageProps } from './types';
 
 export function MousePage({ settings, onChange }: PageProps) {
@@ -13,8 +13,8 @@ export function MousePage({ settings, onChange }: PageProps) {
     <Page title={t('mouse.title')} description={t('mouse.desc')}>
       <Preview>
         <div className="click-demo" style={keyVars(settings)} data-off={off || undefined}>
-          <ClickMark button="left" showButton={settings.showClickButton} still showCursor />
-          <ClickMark button="right" showButton={settings.showClickButton} still showCursor />
+          <ClickMark button="left" showButton={settings.showClickButton} glyph={settings.clickGlyph} still showCursor />
+          <ClickMark button="right" showButton={settings.showClickButton} glyph={settings.clickGlyph} still showCursor />
         </div>
       </Preview>
 
@@ -28,6 +28,17 @@ export function MousePage({ settings, onChange }: PageProps) {
             checked={settings.showClickButton}
             disabled={off}
             onChange={(showClickButton) => onChange({ showClickButton })}
+          />
+        </Row>
+        <Row title={t('mouse.glyphColor')} disabled={off || !settings.showClickButton}>
+          <Segmented
+            label={t('mouse.glyphColor')}
+            value={settings.clickGlyph}
+            onChange={(clickGlyph) => onChange({ clickGlyph })}
+            options={[
+              { value: 'dark', label: t('mouse.glyphDark') },
+              { value: 'light', label: t('mouse.glyphLight') },
+            ]}
           />
         </Row>
         <Row title={t('mouse.color')} stacked disabled={off}>

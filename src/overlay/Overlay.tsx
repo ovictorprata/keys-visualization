@@ -35,7 +35,7 @@ export function Overlay() {
     content = (
       <div className="overlay-root" style={keyVars(settings)}>
         <KeyStack combos={combos} settings={settings} style={anchorStyle(settings.position)} />
-        <Ripples ripples={ripples} showButton={settings.showClickButton} />
+        <Ripples ripples={ripples} showButton={settings.showClickButton} glyph={settings.clickGlyph} />
       </div>
     );
   }
