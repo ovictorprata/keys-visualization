@@ -1,0 +1,180 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 28px 32px 24px;
+  gap: 20px;
+}
+
+/* Ocupa o espaço livre e encaixa o monitor nele mantendo a proporção */
+.stage-fit {
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.monitor {
+  padding: 9px;
+  border-radius: 16px;
+  background: var(--bezel);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 48px -20px rgba(12, 18, 32, 0.45);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: var(--ar);
+  width: min(calc(100cqw - 18px), calc((100cqh - 18px - 28px) * var(--ar)));
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--wallpaper);
+}
+
+.monitor-stand {
+  width: 18%;
+  max-width: 140px;
+  height: 28px;
+  background: linear-gradient(var(--bezel), color-mix(in srgb, var(--bezel) 80%, var(--bg)));
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.screen-margin {
+  position: absolute;
+  border: 1px dashed var(--guide-soft);
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+.screen:hover .screen-margin,
+.screen[data-dragging] .screen-margin {
+  opacity: 1;
+}
+
+.screen-guide {
+  position: absolute;
+  background: var(--primary);
+  pointer-events: none;
+}
+.screen-guide[data-axis='x'] { top: 0; bottom: 0; width: 1px; }
+.screen-guide[data-axis='y'] { left: 0; right: 0; height: 1px; }
+
+.stage-box {
+  cursor: grab;
+  touch-action: none;
+  border-radius: 6px;
+  outline: 1.5px dashed transparent;
+  outline-offset: 6px;
+  transition: outline-color 120ms;
+}
+.stage-box:hover { outline-color: var(--guide-soft); }
+/* Área de toque maior que as teclas, sem mudar o tamanho medido do bloco */
+.stage-box::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+.screen[data-dragging] .stage-box { cursor: grabbing; outline-color: var(--primary); }
+.stage-box:focus-visible { outline: 2px solid var(--primary); }
+
+/* Área de trabalho de mentira */
+.faux { position: absolute; inset: 0; pointer-events: none; }
+.faux-window {
+  position: absolute;
+  left: 12%;
+  top: 10%;
+  width: 58%;
+  height: 62%;
+  border-radius: 1.2cqw;
+  background: var(--faux-window);
+  box-shadow: 0 0.6cqw 2cqw rgba(10, 16, 30, 0.18);
+  overflow: hidden;
+}
+.faux-titlebar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.4%;
+  height: 7%;
+  padding: 0 2%;
+  align-items: center;
+  border-bottom: 1px solid var(--faux-line);
+}
+.faux-titlebar i { width: 2%; aspect-ratio: 1; border-radius: 50%; background: var(--faux-line); }
+.faux-body { display: flex; height: 93%; }
+.faux-side { width: 24%; border-right: 1px solid var(--faux-line); }
+.faux-lines { flex: 1; display: grid; align-content: start; gap: 5%; padding: 5% 6%; }
+.faux-lines b { display: block; height: 0.9cqw; min-height: 3px; border-radius: 99px; background: var(--faux-line); }
+.faux-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8%;
+  background: var(--faux-taskbar);
+}
+.faux-taskbar i { width: 2.2%; aspect-ratio: 1; border-radius: 22%; background: var(--faux-line); }
+
+/* Barra abaixo do monitor */
+.stage-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.stage-place {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.stage-place strong { font-size: 13.5px; font-weight: 600; }
+.stage-place span {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(3, 10px);
+  gap: 2px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--track);
+}
+.pgrid-dot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+.pgrid-dot::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.55;
+}
+.pgrid-dot:hover { background: var(--surface); }
+.pgrid-dot[aria-pressed='true']::after { width: 8px; height: 6px; border-radius: 2px; background: var(--primary); opacity: 1; }
+.pgrid-dot:focus-visible { outline: 2px solid var(--primary); }

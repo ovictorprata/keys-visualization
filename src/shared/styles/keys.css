@@ -1,0 +1,147 @@
+/* Teclas exibidas na tela — usadas pela sobreposição e pela prévia */
+
+.kv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--kv-size) * 0.4);
+  font-family: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+  font-size: var(--kv-size);
+  line-height: 1;
+  width: max-content;
+  pointer-events: none;
+  user-select: none;
+}
+.kv-stack[data-align-x='left'] { align-items: flex-start; }
+.kv-stack[data-align-x='center'] { align-items: center; }
+.kv-stack[data-align-x='right'] { align-items: flex-end; }
+
+.kv-combo {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.kv-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+}
+
+.kv-key {
+  font: inherit;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  min-width: 1.15em;
+  padding: 0.36em 0.58em 0.42em;
+  border-radius: var(--kv-radius);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.kv-plus {
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+.kv-count {
+  font-size: 0.56em;
+  font-weight: 700;
+  padding: 0.3em 0.55em;
+  margin-left: 0.2em;
+  border-radius: 999px;
+  background: var(--kv-accent);
+  color: var(--kv-on-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tecla: tecla física clara, com borda inferior dando volume */
+.kv-stack[data-theme='keycap'] .kv-key {
+  background: #fbfcfd;
+  color: #1a1f2c;
+  box-shadow:
+    inset 0 -0.13em 0 #c7ccd7,
+    inset 0 0 0 1px rgba(20, 26, 40, 0.06),
+    0 0.1em 0.35em rgba(8, 12, 22, 0.32);
+}
+.kv-stack[data-theme='keycap'] .kv-key[data-mod] {
+  background: var(--kv-accent);
+  color: var(--kv-on-accent);
+  box-shadow:
+    inset 0 -0.13em 0 color-mix(in srgb, var(--kv-accent) 62%, #000),
+    0 0.1em 0.35em rgba(8, 12, 22, 0.32);
+}
+.kv-stack[data-theme='keycap'] .kv-plus {
+  background: rgba(251, 252, 253, 0.92);
+  color: #1a1f2c;
+  box-shadow: 0 0.05em 0.25em rgba(8, 12, 22, 0.3);
+}
+
+/* Escuro: bloco sólido, lê bem sobre qualquer fundo */
+.kv-stack[data-theme='dark'] .kv-key {
+  background: rgba(21, 24, 32, 0.94);
+  color: #f2f4f8;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0.1em 0.4em rgba(0, 0, 0, 0.35);
+}
+.kv-stack[data-theme='dark'] .kv-key[data-mod] {
+  background: color-mix(in srgb, var(--kv-accent) 88%, #000);
+  color: var(--kv-on-accent);
+}
+.kv-stack[data-theme='dark'] .kv-plus,
+.kv-stack[data-theme='outline'] .kv-plus {
+  background: rgba(21, 24, 32, 0.85);
+  color: #fff;
+}
+.kv-stack[data-theme='text'] .kv-plus {
+  color: #fff;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.8), 0 0 0.1em rgba(0, 0, 0, 0.9);
+}
+
+/* Contorno: leve, deixa o conteúdo aparecer por baixo */
+.kv-stack[data-theme='outline'] .kv-key {
+  background: rgba(12, 14, 20, 0.36);
+  color: #fff;
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.92), 0 0.06em 0.3em rgba(0, 0, 0, 0.3);
+  text-shadow: 0 0.04em 0.2em rgba(0, 0, 0, 0.6);
+}
+.kv-stack[data-theme='outline'] .kv-key[data-mod] {
+  background: color-mix(in srgb, var(--kv-accent) 45%, transparent);
+  box-shadow: inset 0 0 0 0.08em var(--kv-accent), 0 0.06em 0.3em rgba(0, 0, 0, 0.3);
+}
+
+/* Só texto: sem caixa, com sombra para ler sobre qualquer fundo */
+.kv-stack[data-theme='text'] .kv-key {
+  padding-inline: 0.12em;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 0.05em 0.35em rgba(0, 0, 0, 0.75), 0 0 0.1em rgba(0, 0, 0, 0.9);
+}
+.kv-stack[data-theme='text'] .kv-key[data-mod] {
+  color: color-mix(in srgb, var(--kv-accent) 55%, #fff);
+}
+
+/* Entrada e saída */
+.kv-stack[data-anim='pop'] .kv-combo { animation: kv-pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+.kv-stack[data-anim='slide'] .kv-combo { animation: kv-slide-up 220ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.kv-stack[data-anim='slide'][data-align-y='top'] .kv-combo { animation-name: kv-slide-down; }
+.kv-stack[data-anim='fade'] .kv-combo { animation: kv-fade 200ms ease-out; }
+.kv-stack[data-anim='none'] .kv-combo { transition: none; }
+
+.kv-combo[data-leaving] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@keyframes kv-pop { from { opacity: 0; transform: scale(0.84); } }
+@keyframes kv-slide-up { from { opacity: 0; transform: translateY(0.6em); } }
+@keyframes kv-slide-down { from { opacity: 0; transform: translateY(-0.6em); } }
+@keyframes kv-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kv-stack .kv-combo { animation-name: kv-fade !important; }
+  .kv-combo[data-leaving] { transform: none; }
+}

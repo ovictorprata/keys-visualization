@@ -1,0 +1,54 @@
+# Publica uma versão: crie e envie uma tag (ex.: git tag v0.1.0 && git push origin v0.1.0).
+# A release recebe o .msi, o instalador -setup.exe e um .exe portátil.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Keys Visualization ${{ github.ref_name }}
+          releaseBody: |
+            **Instalar:** baixe o `.msi` (ou o `-setup.exe`) e abra.
+            **Sem instalar:** baixe o `-portatil.exe` e execute direto.
+
+            O app fica na bandeja do sistema, ao lado do relógio.
+          releaseDraft: false
+          prerelease: false
+
+      - name: Anexar versão portátil
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="Keys-Visualization-${{ github.ref_name }}-portatil.exe"
+          cp src-tauri/target/release/keys-visualization.exe "$name"
+          gh release upload "${{ github.ref_name }}" "$name" --clobber
