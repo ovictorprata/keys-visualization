@@ -1,3 +1,6 @@
+import { LANG_CODES, type LanguageSetting } from './i18n/languages';
+import type { MessageKey } from './i18n/messages/en';
+
 export type DisplayMode = 'shortcuts' | 'all';
 export type KeyStyle = 'raised' | 'flat';
 export type KeyboardLayout = 'auto' | 'abnt2' | 'us';
@@ -54,18 +57,19 @@ export interface Settings {
   snap: boolean;
   /** Id do monitor; null = monitor principal */
   monitor: string | null;
+  language: LanguageSetting;
 }
 
 /** Teclas que podem aparecer sozinhas, sem Ctrl/Alt/Win */
-export const SOLO_GROUPS: { id: string; label: string; keys: string[] }[] = [
+export const SOLO_GROUPS: { id: string; label: string | MessageKey; keys: string[] }[] = [
   { id: 'escape', label: 'Esc', keys: ['Escape'] },
   { id: 'tab', label: 'Tab', keys: ['Tab'] },
   { id: 'enter', label: 'Enter', keys: ['Enter', 'NumpadEnter'] },
   { id: 'backspace', label: 'Backspace', keys: ['Backspace'] },
-  { id: 'delete', label: 'Delete e Insert', keys: ['Delete', 'Insert'] },
-  { id: 'arrows', label: 'Setas', keys: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] },
+  { id: 'delete', label: 'solo.delete', keys: ['Delete', 'Insert'] },
+  { id: 'arrows', label: 'solo.arrows', keys: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] },
   { id: 'navigation', label: 'Home, End, PgUp, PgDn', keys: ['Home', 'End', 'PageUp', 'PageDown'] },
-  { id: 'function', label: 'F1 a F12', keys: Array.from({ length: 24 }, (_, i) => `F${i + 1}`) },
+  { id: 'function', label: 'solo.function', keys: Array.from({ length: 24 }, (_, i) => `F${i + 1}`) },
   { id: 'print', label: 'Print Screen', keys: ['PrintScreen'] },
 ];
 
@@ -99,6 +103,7 @@ export const DEFAULT_SETTINGS: Settings = {
   position: { x: 0.5, y: 1 - 56 / 1080, alignX: 'center', alignY: 'bottom' },
   snap: true,
   monitor: null,
+  language: 'auto',
 };
 
 const pick = <T,>(value: unknown, allowed: readonly T[], fallback: T): T =>
@@ -153,5 +158,6 @@ export function normalizeSettings(raw: unknown): Settings {
     },
     snap: bool(r.snap, d.snap),
     monitor: typeof r.monitor === 'string' ? r.monitor : null,
+    language: pick(r.language, ['auto', ...LANG_CODES] as const, d.language),
   };
 }

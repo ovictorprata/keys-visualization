@@ -1,74 +1,72 @@
+import { useI18n } from '../../shared/i18n';
+import type { MessageKey } from '../../shared/i18n/messages/en';
 import { SOLO_GROUPS } from '../../shared/settings';
 import { Group, Page, Row } from '../components/Page';
 import { Chips, Segmented, Slider } from '../components/controls';
 import type { PageProps } from './types';
 
-const seconds = (ms: number) => `${(ms / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} s`;
-
 export function KeysPage({ settings, onChange }: PageProps) {
+  const { t, num } = useI18n();
   const all = settings.mode === 'all';
+  const soloOptions = SOLO_GROUPS.map((g) => ({
+    id: g.id,
+    label: g.label.includes('.') ? t(g.label as MessageKey) : g.label,
+  }));
+
   return (
-    <Page title="Teclas" description="O que aparece na tela enquanto você usa o computador.">
+    <Page title={t('keys.title')} description={t('keys.desc')}>
       <Group>
-        <Row
-          title="Mostrar"
-          hint={all ? 'Cada tecla aparece, inclusive letras e números.' : 'Só combinações com Ctrl, Alt ou Win.'}
-        >
+        <Row title={t('keys.show')} hint={t(all ? 'keys.showAllHint' : 'keys.showShortcutsHint')}>
           <Segmented
-            label="Mostrar"
+            label={t('keys.show')}
             value={settings.mode}
             onChange={(mode) => onChange({ mode })}
             options={[
-              { value: 'shortcuts', label: 'Só atalhos' },
-              { value: 'all', label: 'Tudo que digito' },
+              { value: 'shortcuts', label: t('keys.showShortcuts') },
+              { value: 'all', label: t('keys.showAll') },
             ]}
           />
         </Row>
-        <Row
-          title="Teclas que aparecem sozinhas"
-          hint={all ? 'No modo "Tudo que digito", todas já aparecem.' : 'Mesmo sem Ctrl, Alt ou Win junto.'}
-          stacked
-          disabled={all}
-        >
+        <Row title={t('keys.solo')} hint={t(all ? 'keys.soloAllHint' : 'keys.soloHint')} stacked disabled={all}>
           <Chips
-            label="Teclas que aparecem sozinhas"
-            options={SOLO_GROUPS}
+            label={t('keys.solo')}
+            options={soloOptions}
             value={settings.soloKeys}
             disabled={all}
             onChange={(soloKeys) => onChange({ soloKeys })}
           />
         </Row>
-        <Row title="Layout do teclado" hint="Define o que aparece em teclas como Ç, ~ e ´.">
+        <Row title={t('keys.layout')} hint={t('keys.layoutHint')}>
           <Segmented
-            label="Layout do teclado"
+            label={t('keys.layout')}
             value={settings.layout}
             onChange={(layout) => onChange({ layout })}
             options={[
-              { value: 'auto', label: 'Automático', title: 'Segue o layout ativo no Windows' },
-              { value: 'abnt2', label: 'ABNT2' },
-              { value: 'us', label: 'Americano' },
+              { value: 'auto', label: t('keys.layoutAuto'), title: t('keys.layoutAutoTitle') },
+              { value: 'abnt2', label: t('keys.layoutAbnt2') },
+              { value: 'us', label: t('keys.layoutUs') },
             ]}
           />
         </Row>
       </Group>
 
-      <Group title="Na tela">
-        <Row title="Combinações ao mesmo tempo">
+      <Group title={t('keys.onScreen')}>
+        <Row title={t('keys.history')}>
           <Segmented
-            label="Combinações ao mesmo tempo"
+            label={t('keys.history')}
             value={settings.historyMax}
             onChange={(historyMax) => onChange({ historyMax })}
             options={[1, 2, 3, 4, 5].map((n) => ({ value: n, label: String(n) }))}
           />
         </Row>
-        <Row title="Tempo na tela" hint="Depois de soltar as teclas.">
+        <Row title={t('keys.linger')} hint={t('keys.lingerHint')}>
           <Slider
-            label="Tempo na tela"
+            label={t('keys.linger')}
             value={settings.lingerMs}
             min={500}
             max={6000}
             step={100}
-            format={seconds}
+            format={(ms) => `${num(ms / 1000)} s`}
             onChange={(lingerMs) => onChange({ lingerMs })}
           />
         </Row>

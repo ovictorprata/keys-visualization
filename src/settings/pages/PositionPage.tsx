@@ -1,4 +1,5 @@
 import type { MonitorInfo } from '../../shared/api';
+import { useI18n } from '../../shared/i18n';
 import type { Combo } from '../../shared/useKeyHistory';
 import { Group, Page, Row } from '../components/Page';
 import { Stage } from '../components/Stage';
@@ -11,33 +12,31 @@ interface Props extends PageProps {
   monitor: MonitorInfo;
 }
 
-const monitorLabel = (m: MonitorInfo, i: number) =>
-  `Monitor ${i + 1}${m.primary ? ' (principal)' : ''}  ${m.width} × ${m.height}`;
-
 export function PositionPage({ settings, onChange, combos, monitors, monitor }: Props) {
+  const { t } = useI18n();
   return (
-    <Page title="Posição" description="Arraste as teclas na tela abaixo. Puxe os cantos para mudar o tamanho.">
+    <Page title={t('position.title')} description={t('position.desc')}>
       <Stage settings={settings} combos={combos} monitor={monitor} onChange={onChange} />
       <Group>
         {monitors.length > 1 && (
-          <Row title="Monitor">
+          <Row title={t('position.monitor')}>
             <select
               className="select"
-              aria-label="Monitor"
+              aria-label={t('position.monitor')}
               value={settings.monitor ?? ''}
               onChange={(e) => onChange({ monitor: e.target.value || null })}
             >
-              <option value="">Principal</option>
+              <option value="">{t('position.monitorPrimary')}</option>
               {monitors.map((m, i) => (
                 <option key={m.id} value={m.id}>
-                  {monitorLabel(m, i)}
+                  {t(m.primary ? 'position.monitorItemPrimary' : 'position.monitorItem', { n: i + 1 })}  {m.width} × {m.height}
                 </option>
               ))}
             </select>
           </Row>
         )}
-        <Row title="Ímãs ao arrastar" hint="Encaixa nas bordas e no centro. Segure Alt para soltar livre.">
-          <Switch label="Ímãs ao arrastar" checked={settings.snap} onChange={(snap) => onChange({ snap })} />
+        <Row title={t('position.snap')} hint={t('position.snapHint')}>
+          <Switch label={t('position.snap')} checked={settings.snap} onChange={(snap) => onChange({ snap })} />
         </Row>
       </Group>
     </Page>

@@ -1,5 +1,5 @@
-# Publica uma versão: crie e envie uma tag (ex.: git tag v0.1.0 && git push origin v0.1.0).
-# A release recebe o .msi, o instalador -setup.exe e um .exe portátil.
+# Publishes a version: create and push a tag (e.g. git tag v0.2.0 && git push origin v0.2.0).
+# The release gets the .msi, the -setup.exe installer and a portable .exe.
 name: Release
 
 on:
@@ -36,19 +36,19 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Keys Visualization ${{ github.ref_name }}
           releaseBody: |
-            **Instalar:** baixe o `.msi` (ou o `-setup.exe`) e abra.
-            **Sem instalar:** baixe o `-portatil.exe` e execute direto.
+            **Install:** download the `.msi` (or the `-setup.exe`) and open it.
+            **No install:** download the `-portable.exe` and run it directly.
 
-            O app fica na bandeja do sistema, ao lado do relógio.
+            The app lives in the system tray, next to the clock. Available in 15 languages.
           releaseDraft: false
           prerelease: false
 
-      - name: Anexar versão portátil
+      - name: Attach portable version
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          name="Keys-Visualization-${{ github.ref_name }}-portatil.exe"
+          name="Keys-Visualization-${{ github.ref_name }}-portable.exe"
           cp src-tauri/target/release/keys-visualization.exe "$name"
           gh release upload "${{ github.ref_name }}" "$name" --clobber

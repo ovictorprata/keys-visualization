@@ -1,4 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useI18n } from '../../shared/i18n';
 import './controls.css';
 
 interface Option<T> {
@@ -93,14 +94,15 @@ interface SwatchesProps {
 }
 
 export function Swatches({ label, value, colors, onChange, allowAuto }: SwatchesProps) {
+  const { t } = useI18n();
   const name = useId();
   const custom = value !== null && !colors.includes(value);
   return (
     <div className="swatches" role="radiogroup" aria-label={label}>
       {allowAuto && (
-        <label className="swatch swatch-auto" title="Automática: contrasta com a cor da tecla">
-          <input type="radio" name={name} aria-label="Automática" checked={value === null} onChange={() => onChange(null)} />
-          <span>Auto</span>
+        <label className="swatch swatch-auto" title={t('color.autoTitle')}>
+          <input type="radio" name={name} aria-label={t('color.autoTitle')} checked={value === null} onChange={() => onChange(null)} />
+          <span>{t('color.auto')}</span>
         </label>
       )}
       {colors.map((c) => (
@@ -108,10 +110,10 @@ export function Swatches({ label, value, colors, onChange, allowAuto }: Swatches
           <input type="radio" name={name} aria-label={c} checked={value === c} onChange={() => onChange(c)} />
         </label>
       ))}
-      <label className="swatch swatch-custom" data-active={custom || undefined} title="Escolher outra cor">
+      <label className="swatch swatch-custom" data-active={custom || undefined} title={t('color.custom')}>
         <input
           type="color"
-          aria-label="Escolher outra cor"
+          aria-label={t('color.custom')}
           value={value ?? '#ffffff'}
           onChange={(e) => onChange(e.target.value.toUpperCase())}
         />

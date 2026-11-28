@@ -1,14 +1,16 @@
 import { ClickMark } from '../../shared/components/ClickMark';
 import { keyVars } from '../../shared/components/KeyStack';
+import { useI18n } from '../../shared/i18n';
 import { CLICK_COLORS } from '../../shared/settings';
 import { Group, Page, Preview, Row } from '../components/Page';
 import { Slider, Swatches, Switch } from '../components/controls';
 import type { PageProps } from './types';
 
 export function MousePage({ settings, onChange }: PageProps) {
+  const { t } = useI18n();
   const off = !settings.showClicks;
   return (
-    <Page title="Mouse" description="Destaque dos cliques e combinações com o mouse.">
+    <Page title={t('mouse.title')} description={t('mouse.desc')}>
       <Preview>
         <div className="click-demo" style={keyVars(settings)} data-off={off || undefined}>
           <ClickMark button="left" showButton={settings.showClickButton} still showCursor />
@@ -16,29 +18,29 @@ export function MousePage({ settings, onChange }: PageProps) {
         </div>
       </Preview>
 
-      <Group title="Cliques">
-        <Row title="Mostrar cliques" hint="Um círculo no ponto em que você clica.">
-          <Switch label="Mostrar cliques" checked={settings.showClicks} onChange={(showClicks) => onChange({ showClicks })} />
+      <Group title={t('mouse.clicks')}>
+        <Row title={t('mouse.show')} hint={t('mouse.showHint')}>
+          <Switch label={t('mouse.show')} checked={settings.showClicks} onChange={(showClicks) => onChange({ showClicks })} />
         </Row>
-        <Row title="Indicar o botão" hint="Um mouse pequeno ao lado do círculo, com o botão usado em destaque." disabled={off}>
+        <Row title={t('mouse.button')} hint={t('mouse.buttonHint')} disabled={off}>
           <Switch
-            label="Indicar o botão"
+            label={t('mouse.button')}
             checked={settings.showClickButton}
             disabled={off}
             onChange={(showClickButton) => onChange({ showClickButton })}
           />
         </Row>
-        <Row title="Cor do círculo" stacked disabled={off}>
+        <Row title={t('mouse.color')} stacked disabled={off}>
           <Swatches
-            label="Cor do círculo"
+            label={t('mouse.color')}
             value={settings.clickColor}
             colors={CLICK_COLORS}
             onChange={(clickColor) => clickColor && onChange({ clickColor })}
           />
         </Row>
-        <Row title="Tamanho do círculo" disabled={off}>
+        <Row title={t('mouse.size')} disabled={off}>
           <Slider
-            label="Tamanho do círculo"
+            label={t('mouse.size')}
             value={settings.clickSize}
             min={20}
             max={90}
@@ -46,9 +48,9 @@ export function MousePage({ settings, onChange }: PageProps) {
             onChange={(clickSize) => onChange({ clickSize })}
           />
         </Row>
-        <Row title="Afastar do clique na horizontal" hint="Negativo para a esquerda, positivo para a direita." disabled={off}>
+        <Row title={t('mouse.offsetX')} hint={t('mouse.offsetXHint')} disabled={off}>
           <Slider
-            label="Afastar do clique na horizontal"
+            label={t('mouse.offsetX')}
             value={settings.clickOffsetX}
             min={-80}
             max={80}
@@ -56,9 +58,9 @@ export function MousePage({ settings, onChange }: PageProps) {
             onChange={(clickOffsetX) => onChange({ clickOffsetX })}
           />
         </Row>
-        <Row title="Afastar do clique na vertical" hint="Negativo para cima, positivo para baixo." disabled={off}>
+        <Row title={t('mouse.offsetY')} hint={t('mouse.offsetYHint')} disabled={off}>
           <Slider
-            label="Afastar do clique na vertical"
+            label={t('mouse.offsetY')}
             value={settings.clickOffsetY}
             min={-80}
             max={80}
@@ -68,9 +70,9 @@ export function MousePage({ settings, onChange }: PageProps) {
         </Row>
       </Group>
 
-      <Group title="Combinações">
-        <Row title="Atalhos com o mouse" hint="Mostra Ctrl + Clique, Ctrl + Rolar e afins.">
-          <Switch label="Atalhos com o mouse" checked={settings.mouseCombos} onChange={(mouseCombos) => onChange({ mouseCombos })} />
+      <Group title={t('mouse.combos')}>
+        <Row title={t('mouse.shortcuts')} hint={t('mouse.shortcutsHint')}>
+          <Switch label={t('mouse.shortcuts')} checked={settings.mouseCombos} onChange={(mouseCombos) => onChange({ mouseCombos })} />
         </Row>
       </Group>
     </Page>

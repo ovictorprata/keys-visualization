@@ -1,4 +1,5 @@
 import { KeyStack } from '../../shared/components/KeyStack';
+import { useI18n } from '../../shared/i18n';
 import { KEY_COLORS, TEXT_COLORS } from '../../shared/settings';
 import type { Combo } from '../../shared/useKeyHistory';
 import { Group, Page, Preview, Row } from '../components/Page';
@@ -21,43 +22,43 @@ const DEMO: Combo[] = [
 }));
 
 const percent = (v: number) => `${Math.round(v * 100)}%`;
-const secs = (ms: number) => `${(ms / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} s`;
 
 export function AppearancePage({ settings, onChange, combos }: PageProps & { combos: Combo[] }) {
+  const { t, num } = useI18n();
   const preview = {
     ...settings,
     animation: 'none' as const,
     position: { ...settings.position, alignX: 'center' as const, alignY: 'bottom' as const },
   };
   return (
-    <Page title="Aparência" description="Como as teclas aparecem na tela.">
-      <Preview caption={combos.length ? undefined : 'Digite um atalho para ver ao vivo.'}>
+    <Page title={t('look.title')} description={t('look.desc')}>
+      <Preview caption={combos.length ? undefined : t('look.previewHint')}>
         <KeyStack combos={combos.length ? combos : DEMO} settings={preview} />
       </Preview>
 
-      <Group title="Tecla">
-        <Row title="Estilo">
+      <Group title={t('look.key')}>
+        <Row title={t('look.style')}>
           <Segmented
-            label="Estilo"
+            label={t('look.style')}
             value={settings.keyStyle}
             onChange={(keyStyle) => onChange({ keyStyle })}
             options={[
-              { value: 'raised', label: 'Em relevo' },
-              { value: 'flat', label: 'Plana' },
+              { value: 'raised', label: t('look.raised') },
+              { value: 'flat', label: t('look.flat') },
             ]}
           />
         </Row>
-        <Row title="Cor" stacked>
+        <Row title={t('look.color')} stacked>
           <Swatches
-            label="Cor da tecla"
+            label={t('look.keyColor')}
             value={settings.keyColor}
             colors={KEY_COLORS}
             onChange={(keyColor) => keyColor && onChange({ keyColor })}
           />
         </Row>
-        <Row title="Opacidade">
+        <Row title={t('look.opacity')}>
           <Slider
-            label="Opacidade"
+            label={t('look.opacity')}
             value={settings.keyOpacity}
             min={0.3}
             max={1}
@@ -66,79 +67,79 @@ export function AppearancePage({ settings, onChange, combos }: PageProps & { com
             onChange={(keyOpacity) => onChange({ keyOpacity })}
           />
         </Row>
-        <Row title="Tamanho" hint="Também dá para puxar os cantos na aba Posição.">
-          <Slider label="Tamanho" value={settings.size} min={12} max={60} format={(v) => `${v} px`} onChange={(size) => onChange({ size })} />
+        <Row title={t('look.size')} hint={t('look.sizeHint')}>
+          <Slider label={t('look.size')} value={settings.size} min={12} max={60} format={(v) => `${v} px`} onChange={(size) => onChange({ size })} />
         </Row>
-        <Row title="Cantos">
+        <Row title={t('look.radius')}>
           <Slider
-            label="Cantos arredondados"
+            label={t('look.radius')}
             value={settings.radius}
             min={0}
             max={24}
-            format={(v) => (v === 0 ? 'Retos' : String(v))}
+            format={(v) => (v === 0 ? t('look.square') : String(v))}
             onChange={(radius) => onChange({ radius })}
           />
         </Row>
       </Group>
 
-      <Group title="Texto">
-        <Row title="Cor" stacked>
+      <Group title={t('look.text')}>
+        <Row title={t('look.color')} stacked>
           <Swatches
-            label="Cor do texto"
+            label={t('look.textColor')}
             value={settings.textColor}
             colors={TEXT_COLORS}
             allowAuto
             onChange={(textColor) => onChange({ textColor })}
           />
         </Row>
-        <Row title="Maiúsculas e minúsculas">
+        <Row title={t('look.case')}>
           <Segmented
-            label="Maiúsculas e minúsculas"
+            label={t('look.case')}
             value={settings.textCase}
             onChange={(textCase) => onChange({ textCase })}
             options={[
-              { value: 'upper', label: 'AA', title: 'Tudo maiúsculo' },
-              { value: 'title', label: 'Aa', title: 'Como na tecla' },
-              { value: 'lower', label: 'aa', title: 'Tudo minúsculo' },
+              { value: 'upper', label: 'AA', title: t('look.caseUpper') },
+              { value: 'title', label: 'Aa', title: t('look.caseTitle') },
+              { value: 'lower', label: 'aa', title: t('look.caseLower') },
             ]}
           />
         </Row>
-        <Row title="Shift, Enter, Win e afins" hint="Mostrar o símbolo da tecla, o nome dela ou os dois.">
+        <Row title={t('look.label')} hint={t('look.labelHint')}>
           <Segmented
-            label="Shift, Enter, Win e afins"
+            label={t('look.label')}
             value={settings.keyLabel}
             onChange={(keyLabel) => onChange({ keyLabel })}
             options={[
-              { value: 'symbol', label: 'Símbolo' },
-              { value: 'name', label: 'Nome' },
-              { value: 'both', label: 'Ambos' },
+              { value: 'symbol', label: t('look.labelSymbol') },
+              { value: 'name', label: t('look.labelName') },
+              { value: 'both', label: t('look.labelBoth') },
             ]}
           />
         </Row>
       </Group>
 
-      <Group title="Animação">
-        <Row title="Entrada e saída">
+      <Group title={t('look.animation')}>
+        <Row title={t('look.animInOut')}>
           <Segmented
-            label="Animação"
+            label={t('look.animInOut')}
             value={settings.animation}
             onChange={(animation) => onChange({ animation })}
             options={[
-              { value: 'pop', label: 'Surgir' },
-              { value: 'slide', label: 'Deslizar' },
-              { value: 'fade', label: 'Suave' },
-              { value: 'none', label: 'Nenhuma' },
+              { value: 'pop', label: t('look.animPop') },
+              { value: 'slide', label: t('look.animSlide') },
+              { value: 'fade', label: t('look.animFade') },
+              { value: 'none', label: t('look.animNone') },
             ]}
           />
         </Row>
-        <Row title="Duração da animação" hint="Quanto maior, mais lenta.">
+        <Row title={t('look.animDuration')} hint={t('look.animDurationHint')}>
           <Slider
-            label="Duração da animação"
+            label={t('look.animDuration')}
             value={settings.animationMs}
             min={80}
             max={1000}
             step={20}
-            format={secs}
+            format={(ms) => `${num(ms / 1000, 2)} s`}
             onChange={(animationMs) => onChange({ animationMs })}
           />
         </Row>

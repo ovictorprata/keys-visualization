@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { setOverlayEdit } from '../shared/api';
 import { KeyStack } from '../shared/components/KeyStack';
+import { useI18n } from '../shared/i18n';
 import { ResizeHandles } from '../shared/components/ResizeHandles';
 import { anchorStyle, EDGE_MARGIN, type Area } from '../shared/position';
 import { SAMPLE_TOKENS } from '../shared/sample';
@@ -20,6 +21,7 @@ const readArea = (): Area => ({ width: window.innerWidth, height: window.innerHe
 
 /** Modo "ajustar na tela": a sobreposição passa a aceitar o mouse e o bloco é arrastado no lugar real. */
 export function EditMode({ settings, combos, onChange }: Props) {
+  const { t } = useI18n();
   const areaRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [area, setArea] = useState(readArea);
@@ -81,20 +83,20 @@ export function EditMode({ settings, combos, onChange }: Props) {
         style={anchorStyle(drag.position)}
         tabIndex={0}
         role="application"
-        aria-label="Bloco de teclas. Arraste ou use as setas para mover."
+        aria-label={t('stage.boxLabel')}
         {...drag.handlers}
       >
         <KeyStack combos={combos} settings={live} fallback={SAMPLE_TOKENS} />
-        <ResizeHandles handleProps={resize.handleProps} />
+        <ResizeHandles handleProps={resize.handleProps} title={t('resize.hint')} />
       </div>
 
       <div className="edit-bar" data-bottom={barAtBottom || undefined}>
         <div className="edit-bar-text">
-          <strong>Arraste as teclas para onde quiser</strong>
-          <span>Puxe os cantos para mudar o tamanho. Segure Alt para desligar os ímãs.</span>
+          <strong>{t('edit.title')}</strong>
+          <span>{t('edit.hint')}</span>
         </div>
         <button type="button" className="edit-done" onClick={() => setOverlayEdit(false)}>
-          Concluir
+          {t('edit.done')}
         </button>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import type { Translate } from './i18n';
+import type { MessageKey } from './i18n/messages/en';
 import { SOLO_GROUPS, type KeyboardLayout } from './settings';
 
 /**
@@ -79,9 +81,10 @@ export type KeyIconName =
   | 'shift' | 'win' | 'enter' | 'backspace' | 'tab' | 'caps' | 'delete'
   | 'up' | 'down' | 'left' | 'right';
 
-const NAMED: Record<string, { text: string; icon?: KeyIconName; wide?: boolean }> = {
-  ControlLeft: { text: 'Ctrl' },
-  ControlRight: { text: 'Ctrl' },
+/** text: nome fixo; msg: nome traduzido conforme o idioma */
+const NAMED: Record<string, { text?: string; msg?: MessageKey; icon?: KeyIconName; wide?: boolean }> = {
+  ControlLeft: { msg: 'keyname.ctrl' },
+  ControlRight: { msg: 'keyname.ctrl' },
   AltLeft: { text: 'Alt' },
   AltRight: { text: 'AltGr' },
   ShiftLeft: { text: 'Shift', icon: 'shift' },
@@ -93,9 +96,9 @@ const NAMED: Record<string, { text: string; icon?: KeyIconName; wide?: boolean }
   Escape: { text: 'Esc' },
   Backspace: { text: 'Backspace', icon: 'backspace' },
   Tab: { text: 'Tab', icon: 'tab' },
-  Space: { text: 'Espaço', wide: true },
-  Delete: { text: 'Delete', icon: 'delete' },
-  Insert: { text: 'Insert' },
+  Space: { msg: 'keyname.space', wide: true },
+  Delete: { msg: 'keyname.delete', icon: 'delete' },
+  Insert: { msg: 'keyname.insert' },
   Home: { text: 'Home' },
   End: { text: 'End' },
   PageUp: { text: 'PgUp' },
@@ -105,23 +108,23 @@ const NAMED: Record<string, { text: string; icon?: KeyIconName; wide?: boolean }
   ScrollLock: { text: 'Scroll Lock' },
   PrintScreen: { text: 'Print Screen' },
   Pause: { text: 'Pause' },
-  ContextMenu: { text: 'Menu' },
-  AudioVolumeMute: { text: 'Mudo' },
-  AudioVolumeDown: { text: 'Volume −' },
-  AudioVolumeUp: { text: 'Volume +' },
-  MediaPlayPause: { text: 'Play/Pause' },
-  MediaTrackNext: { text: 'Próxima' },
-  MediaTrackPrevious: { text: 'Anterior' },
-  MediaStop: { text: 'Parar' },
-  'Mouse:left': { text: 'Clique' },
-  'Mouse:right': { text: 'Clique direito' },
-  'Mouse:middle': { text: 'Clique do meio' },
-  'Mouse:back': { text: 'Voltar' },
-  'Mouse:forward': { text: 'Avançar' },
-  'Wheel:up': { text: 'Rolar', icon: 'up' },
-  'Wheel:down': { text: 'Rolar', icon: 'down' },
-  'Wheel:left': { text: 'Rolar', icon: 'left' },
-  'Wheel:right': { text: 'Rolar', icon: 'right' },
+  ContextMenu: { msg: 'keyname.menu' },
+  AudioVolumeMute: { msg: 'keyname.mute' },
+  AudioVolumeDown: { msg: 'keyname.volumeDown' },
+  AudioVolumeUp: { msg: 'keyname.volumeUp' },
+  MediaPlayPause: { msg: 'keyname.playPause' },
+  MediaTrackNext: { msg: 'keyname.next' },
+  MediaTrackPrevious: { msg: 'keyname.previous' },
+  MediaStop: { msg: 'keyname.stop' },
+  'Mouse:left': { msg: 'keyname.click' },
+  'Mouse:right': { msg: 'keyname.rightClick' },
+  'Mouse:middle': { msg: 'keyname.middleClick' },
+  'Mouse:back': { msg: 'keyname.back' },
+  'Mouse:forward': { msg: 'keyname.forward' },
+  'Wheel:up': { msg: 'keyname.scroll', icon: 'up' },
+  'Wheel:down': { msg: 'keyname.scroll', icon: 'down' },
+  'Wheel:left': { msg: 'keyname.scroll', icon: 'left' },
+  'Wheel:right': { msg: 'keyname.scroll', icon: 'right' },
 };
 
 const ARROWS: Record<string, KeyIconName> = {
@@ -139,10 +142,18 @@ const CHARS: Record<string, string> = {
   NumpadDecimal: ',',
 };
 
-export function keyFace(id: string, label: string | null | undefined, layout: KeyboardLayout): KeyFace {
+export function keyFace(
+  id: string,
+  label: string | null | undefined,
+  layout: KeyboardLayout,
+  t: Translate,
+): KeyFace {
   if (id === 'AltRight' && layout === 'us') return { text: 'Alt', kind: 'named' };
   const named = NAMED[id];
-  if (named) return { ...named, kind: 'named' };
+  if (named) {
+    const text = named.msg ? t(named.msg) : (named.text ?? id);
+    return { text, icon: named.icon, wide: named.wide, kind: 'named' };
+  }
   if (ARROWS[id]) return { text: '', icon: ARROWS[id], kind: 'char' };
   if (CHARS[id]) return { text: CHARS[id], kind: 'char' };
   if (id.startsWith('Key')) return { text: id.slice(3), kind: 'char' };

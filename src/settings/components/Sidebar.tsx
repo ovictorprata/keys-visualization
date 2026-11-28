@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useI18n } from '../../shared/i18n';
 import './sidebar.css';
 
 /** Marca do app: uma tecla clara em relevo (mesmo desenho do ícone) */
@@ -29,13 +30,14 @@ interface Props<T extends string> {
 }
 
 export function Sidebar<T extends string>({ items, active, onSelect, paused, onPausedChange }: Props<T>) {
+  const { t } = useI18n();
   return (
-    <nav className="sidebar" aria-label="Seções">
+    <nav className="sidebar" aria-label={t('nav.sections')}>
       <div className="sidebar-brand">
         <AppMark />
         <div>
           <strong>Keys Visualization</strong>
-          <span>versão {__APP_VERSION__}</span>
+          <span>{t('app.version', { v: __APP_VERSION__ })}</span>
         </div>
       </div>
 
@@ -57,14 +59,14 @@ export function Sidebar<T extends string>({ items, active, onSelect, paused, onP
 
       <label className="sidebar-status" data-paused={paused || undefined}>
         <span className="status-dot" aria-hidden />
-        <span className="status-text">{paused ? 'Pausado' : 'Mostrando teclas'}</span>
+        <span className="status-text">{t(paused ? 'status.paused' : 'status.showing')}</span>
         <input
           type="checkbox"
           role="switch"
           className="switch"
           checked={!paused}
           onChange={(e) => onPausedChange(!e.target.checked)}
-          aria-label="Mostrar teclas na tela"
+          aria-label={t('status.toggle')}
         />
       </label>
     </nav>

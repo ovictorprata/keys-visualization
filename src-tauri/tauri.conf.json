@@ -59,10 +59,27 @@
     ],
     "windows": {
       "wix": {
-        "language": "pt-BR"
+        "language": "en-US"
       },
       "nsis": {
-        "languages": ["PortugueseBR"],
+        "languages": [
+          "English",
+          "PortugueseBR",
+          "Spanish",
+          "French",
+          "German",
+          "Italian",
+          "Dutch",
+          "Polish",
+          "Russian",
+          "Ukrainian",
+          "Turkish",
+          "Japanese",
+          "Korean",
+          "SimpChinese",
+          "Indonesian"
+        ],
+        "displayLanguageSelector": true,
         "installMode": "currentUser"
       }
     }

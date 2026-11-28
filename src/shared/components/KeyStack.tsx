@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useI18n } from '../i18n';
 import { keyFace } from '../keys';
 import { KeyIcon } from './KeyIcon';
 import type { Settings } from '../settings';
@@ -37,7 +38,8 @@ export function keyVars(s: Settings): CSSProperties {
 }
 
 function KeyCap({ token, settings }: { token: Token; settings: Settings }) {
-  const face = keyFace(token.id, token.label, settings.layout);
+  const { t } = useI18n();
+  const face = keyFace(token.id, token.label, settings.layout, t);
   // Setas são só ícone; teclas com nome seguem a opção Símbolo / Nome / Ambos
   const iconOnly = Boolean(face.icon && (!face.text || settings.keyLabel === 'symbol'));
   const showIcon = face.icon && (iconOnly || settings.keyLabel !== 'name');

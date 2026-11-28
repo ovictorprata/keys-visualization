@@ -3,6 +3,7 @@ import type { PointerEvent } from 'react';
 import '../styles/handles.css';
 
 interface Props {
+  title: string;
   handleProps: (corner: Corner) => {
     onPointerDown: (e: PointerEvent<HTMLElement>) => void;
     onPointerMove: (e: PointerEvent<HTMLElement>) => void;
@@ -11,11 +12,11 @@ interface Props {
 }
 
 /** Quatro alças nos cantos do bloco de teclas, para redimensionar arrastando */
-export function ResizeHandles({ handleProps }: Props) {
+export function ResizeHandles({ handleProps, title }: Props) {
   return (
     <>
       {CORNERS.map((c) => (
-        <span key={c} className="resize-handle" data-corner={c} title="Arraste para mudar o tamanho" {...handleProps(c)} />
+        <span key={c} className="resize-handle" data-corner={c} title={title} {...handleProps(c)} />
       ))}
     </>
   );
