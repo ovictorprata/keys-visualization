@@ -11,8 +11,8 @@ export function MousePage({ settings, onChange }: PageProps) {
     <Page title="Mouse" description="Destaque dos cliques e combinações com o mouse.">
       <Preview>
         <div className="click-demo" style={keyVars(settings)} data-off={off || undefined}>
-          <ClickMark button="left" showButton={settings.showClickButton} still />
-          <ClickMark button="right" showButton={settings.showClickButton} still />
+          <ClickMark button="left" showButton={settings.showClickButton} still showCursor />
+          <ClickMark button="right" showButton={settings.showClickButton} still showCursor />
         </div>
       </Preview>
 
@@ -44,6 +44,26 @@ export function MousePage({ settings, onChange }: PageProps) {
             max={90}
             format={(v) => `${v} px`}
             onChange={(clickSize) => onChange({ clickSize })}
+          />
+        </Row>
+        <Row title="Afastar do clique na horizontal" hint="Negativo para a esquerda, positivo para a direita." disabled={off}>
+          <Slider
+            label="Afastar do clique na horizontal"
+            value={settings.clickOffsetX}
+            min={-80}
+            max={80}
+            format={(v) => `${v} px`}
+            onChange={(clickOffsetX) => onChange({ clickOffsetX })}
+          />
+        </Row>
+        <Row title="Afastar do clique na vertical" hint="Negativo para cima, positivo para baixo." disabled={off}>
+          <Slider
+            label="Afastar do clique na vertical"
+            value={settings.clickOffsetY}
+            min={-80}
+            max={80}
+            format={(v) => `${v} px`}
+            onChange={(clickOffsetY) => onChange({ clickOffsetY })}
           />
         </Row>
       </Group>

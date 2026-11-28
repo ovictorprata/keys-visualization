@@ -1,17 +1,13 @@
 import type { ReactNode } from 'react';
 import './sidebar.css';
 
-/** Marca do app: uma tela com as teclas posicionadas embaixo (mesmo desenho do ícone) */
+/** Marca do app: uma tecla com a seta do Shift (mesmo desenho do ícone) */
 function AppMark() {
   return (
-    <svg className="brand-mark" viewBox="40 40 944 944" aria-hidden>
-      <rect x="40" y="40" width="944" height="944" rx="220" fill="var(--primary)" />
-      <rect x="196" y="236" width="632" height="468" rx="64" fill="none" stroke="#fff" strokeWidth="52" />
-      <rect x="462" y="704" width="100" height="74" fill="#fff" />
-      <rect x="356" y="770" width="312" height="52" rx="26" fill="#fff" />
-      <rect x="322" y="534" width="156" height="96" rx="24" fill="#fff" />
-      <rect x="502" y="534" width="96" height="96" rx="24" fill="#fff" />
-      <rect x="622" y="534" width="80" height="96" rx="24" fill="#fff" opacity="0.55" />
+    <svg className="brand-mark" viewBox="96 64 832 896" aria-hidden>
+      <rect x="96" y="120" width="832" height="840" rx="200" fill="color-mix(in srgb, var(--primary) 70%, #000)" />
+      <rect x="96" y="64" width="832" height="800" rx="200" fill="var(--primary)" />
+      <path d="M512 262 292 494h120v170h200V494h120z" fill="none" stroke="#fff" strokeWidth="56" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -31,6 +31,8 @@ export function keyVars(s: Settings): CSSProperties {
     '--kv-anim': `${s.animationMs}ms`,
     '--kv-click': s.clickColor,
     '--kv-click-size': `${s.clickSize}px`,
+    '--kv-click-dx': `${s.clickOffsetX}px`,
+    '--kv-click-dy': `${s.clickOffsetY}px`,
   } as CSSProperties;
 }
 

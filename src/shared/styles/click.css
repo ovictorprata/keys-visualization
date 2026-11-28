@@ -7,6 +7,21 @@
 }
 .click[data-still] { position: relative; }
 
+/* Afastamento opcional do círculo em relação ao ponto do clique */
+.click-offset {
+  position: absolute;
+  left: var(--kv-click-dx, 0px);
+  top: var(--kv-click-dy, 0px);
+}
+
+.click-cursor {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
 .ripple {
   position: absolute;
   left: calc(var(--kv-click-size) / -2);

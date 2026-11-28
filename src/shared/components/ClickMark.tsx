@@ -23,14 +23,27 @@ interface Props {
   y?: number;
   /** Sem animação (prévia nas configurações) */
   still?: boolean;
+  /** Desenha a seta do mouse no ponto do clique (prévia) */
+  showCursor?: boolean;
+}
+
+function Cursor() {
+  return (
+    <svg className="click-cursor" viewBox="0 0 16 24" aria-hidden>
+      <path d="M1 1v19.5l5-4.8 3.2 7.3 3.2-1.4-3.1-7.1H16z" fill="#fff" stroke="#111" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 /** Anel no ponto do clique e, se ativado, qual botão foi usado */
-export function ClickMark({ button, showButton, x, y, still }: Props) {
+export function ClickMark({ button, showButton, x, y, still, showCursor }: Props) {
   return (
     <span className="click" data-still={still || undefined} style={x != null ? { left: x, top: y } : undefined}>
-      <span className="ripple" />
-      {showButton && <MouseGlyph button={button} />}
+      <span className="click-offset">
+        <span className="ripple" />
+        {showButton && <MouseGlyph button={button} />}
+      </span>
+      {showCursor && <Cursor />}
     </span>
   );
 }

@@ -45,6 +45,9 @@ export interface Settings {
   showClickButton: boolean;
   clickColor: string;
   clickSize: number;
+  /** Deslocamento do círculo em relação ao ponto do clique, em px */
+  clickOffsetX: number;
+  clickOffsetY: number;
   mouseCombos: boolean;
   // Posição
   position: Position;
@@ -90,6 +93,8 @@ export const DEFAULT_SETTINGS: Settings = {
   showClickButton: true,
   clickColor: '#F5C518',
   clickSize: 40,
+  clickOffsetX: 0,
+  clickOffsetY: 0,
   mouseCombos: true,
   position: { x: 0.5, y: 1 - 56 / 1080, alignX: 'center', alignY: 'bottom' },
   snap: true,
@@ -137,6 +142,8 @@ export function normalizeSettings(raw: unknown): Settings {
     showClickButton: bool(r.showClickButton, d.showClickButton),
     clickColor: color(r.clickColor, d.clickColor),
     clickSize: num(r.clickSize, 20, 90, d.clickSize),
+    clickOffsetX: num(r.clickOffsetX, -80, 80, d.clickOffsetX),
+    clickOffsetY: num(r.clickOffsetY, -80, 80, d.clickOffsetY),
     mouseCombos: bool(r.mouseCombos, d.mouseCombos),
     position: {
       x: num(p.x, 0, 1, d.position.x),
