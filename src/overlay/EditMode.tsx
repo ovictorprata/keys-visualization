@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { setOverlayEdit } from '../shared/api';
 import { KeyStack } from '../shared/components/KeyStack';
+import { ResizeHandles } from '../shared/components/ResizeHandles';
 import { anchorStyle, EDGE_MARGIN, type Area } from '../shared/position';
 import { SAMPLE_TOKENS } from '../shared/sample';
-import type { Position, Settings } from '../shared/settings';
+import type { Settings } from '../shared/settings';
 import { useDragPosition } from '../shared/useDragPosition';
+import type { DeepPartial } from '../shared/api';
+import { useResizeHandles } from '../shared/useResizeHandles';
 import type { Combo } from '../shared/useKeyHistory';
 
 interface Props {
   settings: Settings;
   combos: Combo[];
-  onChange: (p: Position) => void;
+  onChange: (patch: DeepPartial<Settings>) => void;
 }
 
 const readArea = (): Area => ({ width: window.innerWidth, height: window.innerHeight, margin: EDGE_MARGIN });
@@ -27,7 +30,16 @@ export function EditMode({ settings, combos, onChange }: Props) {
     area,
     position: settings.position,
     snap: settings.snap,
-    onCommit: onChange,
+    onCommit: (position) => onChange({ position }),
+  });
+
+  const resize = useResizeHandles({
+    boxRef,
+    size: settings.size,
+    position: drag.position,
+    min: 12,
+    max: 60,
+    onCommit: (size) => onChange({ size }),
   });
 
   useEffect(() => {
@@ -44,12 +56,17 @@ export function EditMode({ settings, combos, onChange }: Props) {
     };
   }, []);
 
-  const live = { ...settings, position: drag.position };
+  const live = { ...settings, position: drag.position, size: resize.size };
   // A barra fica do lado oposto ao bloco, para não ficar por cima dele
   const barAtBottom = drag.position.y < 0.5;
 
   return (
-    <div className="edit" ref={areaRef} data-dragging={drag.dragging || undefined}>
+    <div
+      className="edit"
+      ref={areaRef}
+      data-dragging={drag.dragging || undefined}
+      data-resizing={resize.resizing || undefined}
+    >
       <div
         className="edit-margin"
         style={{ inset: EDGE_MARGIN }}
@@ -68,12 +85,13 @@ export function EditMode({ settings, combos, onChange }: Props) {
         {...drag.handlers}
       >
         <KeyStack combos={combos} settings={live} fallback={SAMPLE_TOKENS} />
+        <ResizeHandles handleProps={resize.handleProps} />
       </div>
 
       <div className="edit-bar" data-bottom={barAtBottom || undefined}>
         <div className="edit-bar-text">
           <strong>Arraste as teclas para onde quiser</strong>
-          <span>Segure Alt para desligar os ímãs. Setas movem 1 px, com Shift 10 px.</span>
+          <span>Puxe os cantos para mudar o tamanho. Segure Alt para desligar os ímãs.</span>
         </div>
         <button type="button" className="edit-done" onClick={() => setOverlayEdit(false)}>
           Concluir

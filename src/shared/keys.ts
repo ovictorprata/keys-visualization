@@ -1,9 +1,9 @@
-import type { LabelStyle } from './settings';
+import { SOLO_GROUPS, type KeyboardLayout } from './settings';
 
 /**
  * Os ids das teclas seguem o padrão do KeyboardEvent.code (KeyA, Digit1, ControlLeft...).
- * O backend envia esses mesmos ids; teclas que mudam conforme o layout
- * (ex.: Ç no ABNT2) chegam com o rótulo já resolvido pelo Windows.
+ * Pontuação chega como "VkXX" (código do Windows) e, no modo automático,
+ * com o caractere já resolvido pelo layout ativo no sistema.
  */
 
 export type ModifierGroup = 'ctrl' | 'alt' | 'shift' | 'meta';
@@ -27,76 +27,123 @@ export const isModifier = (id: string) => id in MODIFIERS;
 export const compareModifiers = (a: string, b: string) =>
   MODIFIER_ORDER.indexOf(MODIFIERS[a]) - MODIFIER_ORDER.indexOf(MODIFIERS[b]);
 
-/** Teclas que fazem sentido aparecer sozinhas mesmo no modo "só atalhos". */
-const SPECIAL = new Set([
-  'Escape', 'Enter', 'NumpadEnter', 'Tab', 'Backspace', 'Delete', 'Insert', 'Home', 'End',
-  'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PrintScreen',
-  ...Array.from({ length: 24 }, (_, i) => `F${i + 1}`),
-]);
-export const isSpecial = (id: string) => SPECIAL.has(id);
+/** A tecla está num dos grupos que o usuário quer ver mesmo sem Ctrl/Alt/Win? */
+export function isSoloKey(id: string, enabledGroups: string[]) {
+  return SOLO_GROUPS.some((g) => enabledGroups.includes(g.id) && g.keys.includes(id));
+}
 
-/** [texto, símbolo] */
-const NAMED: Record<string, [string, string]> = {
-  ControlLeft: ['Ctrl', 'Ctrl'],
-  ControlRight: ['Ctrl', 'Ctrl'],
-  AltLeft: ['Alt', 'Alt'],
-  AltRight: ['AltGr', 'AltGr'],
-  ShiftLeft: ['Shift', '⇧'],
-  ShiftRight: ['Shift', '⇧'],
-  MetaLeft: ['Win', '⊞'],
-  MetaRight: ['Win', '⊞'],
-  Enter: ['Enter', '↵'],
-  NumpadEnter: ['Enter', '↵'],
-  Escape: ['Esc', 'Esc'],
-  Backspace: ['Backspace', '⌫'],
-  Tab: ['Tab', '⇥'],
-  Space: ['Espaço', '␣'],
-  Delete: ['Delete', '⌦'],
-  Insert: ['Insert', 'Ins'],
-  Home: ['Home', '⇱'],
-  End: ['End', '⇲'],
-  PageUp: ['PgUp', '⇞'],
-  PageDown: ['PgDn', '⇟'],
-  ArrowUp: ['↑', '↑'],
-  ArrowDown: ['↓', '↓'],
-  ArrowLeft: ['←', '←'],
-  ArrowRight: ['→', '→'],
-  CapsLock: ['Caps Lock', '⇪'],
-  NumLock: ['Num Lock', 'Num'],
-  ScrollLock: ['Scroll Lock', 'ScrLk'],
-  PrintScreen: ['Print Screen', 'PrtSc'],
-  Pause: ['Pause', 'Pause'],
-  ContextMenu: ['Menu', 'Menu'],
-  NumpadAdd: ['+', '+'],
-  NumpadSubtract: ['−', '−'],
-  NumpadMultiply: ['×', '×'],
-  NumpadDivide: ['÷', '÷'],
-  NumpadDecimal: [',', ','],
-  AudioVolumeMute: ['Mudo', 'Mudo'],
-  AudioVolumeDown: ['Volume −', 'Vol −'],
-  AudioVolumeUp: ['Volume +', 'Vol +'],
-  MediaPlayPause: ['Play/Pause', 'Play'],
-  MediaTrackNext: ['Próxima', 'Próx.'],
-  MediaTrackPrevious: ['Anterior', 'Ant.'],
-  MediaStop: ['Parar', 'Parar'],
-  // Mouse
-  'Mouse:left': ['Clique', 'Clique'],
-  'Mouse:right': ['Clique direito', 'Clique dir.'],
-  'Mouse:middle': ['Clique do meio', 'Meio'],
-  'Mouse:back': ['Voltar', 'Voltar'],
-  'Mouse:forward': ['Avançar', 'Avançar'],
-  'Wheel:up': ['Rolar ↑', 'Rolar ↑'],
-  'Wheel:down': ['Rolar ↓', 'Rolar ↓'],
-  'Wheel:left': ['Rolar ←', 'Rolar ←'],
-  'Wheel:right': ['Rolar →', 'Rolar →'],
+/* ---------- Layouts ---------- */
+
+/** Mesma tecla física vinda de origens diferentes (Windows, navegador, macOS/Linux) */
+const PHYSICAL: Record<string, string> = {
+  Semicolon: 'VkBA', SemiColon: 'VkBA',
+  Equal: 'VkBB',
+  Comma: 'VkBC',
+  Minus: 'VkBD',
+  Period: 'VkBE', Dot: 'VkBE',
+  Slash: 'VkBF',
+  Backquote: 'VkC0', BackQuote: 'VkC0',
+  IntlRo: 'VkC1',
+  NumpadComma: 'VkC2',
+  BracketLeft: 'VkDB', LeftBracket: 'VkDB',
+  Backslash: 'VkDC', BackSlash: 'VkDC',
+  BracketRight: 'VkDD', RightBracket: 'VkDD',
+  Quote: 'VkDE',
+  IntlBackslash: 'VkE2',
 };
 
-export function keyLabel(id: string, label: string | null | undefined, style: LabelStyle): string {
+const LAYOUT_CHARS: Record<Exclude<KeyboardLayout, 'auto'>, Record<string, string>> = {
+  abnt2: {
+    VkBA: 'Ç', VkBB: '=', VkBC: ',', VkBD: '-', VkBE: '.', VkBF: ';', VkC0: "'",
+    VkC1: '/', VkC2: '.', VkDB: '´', VkDC: ']', VkDD: '[', VkDE: '~', VkE2: '\\',
+  },
+  us: {
+    VkBA: ';', VkBB: '=', VkBC: ',', VkBD: '-', VkBE: '.', VkBF: '/', VkC0: '`',
+    VkC1: '/', VkC2: '.', VkDB: '[', VkDC: '\\', VkDD: ']', VkDE: "'", VkE2: '\\',
+  },
+};
+
+/* ---------- Rótulos ---------- */
+
+export interface KeyFace {
+  /** Nome ou caractere */
+  text: string;
+  /** Símbolo do canto da tecla (Shift, Enter...) */
+  icon?: string;
+  /** Tecla com nome (Shift, Enter) ou de um caractere só (A, 7, ←) */
+  kind: 'named' | 'char';
+  wide?: boolean;
+}
+
+const NAMED: Record<string, { text: string; icon?: string; wide?: boolean }> = {
+  ControlLeft: { text: 'Ctrl' },
+  ControlRight: { text: 'Ctrl' },
+  AltLeft: { text: 'Alt' },
+  AltRight: { text: 'AltGr' },
+  ShiftLeft: { text: 'Shift', icon: '⇧' },
+  ShiftRight: { text: 'Shift', icon: '⇧' },
+  MetaLeft: { text: 'Win', icon: '⊞' },
+  MetaRight: { text: 'Win', icon: '⊞' },
+  Enter: { text: 'Enter', icon: '↵' },
+  NumpadEnter: { text: 'Enter', icon: '↵' },
+  Escape: { text: 'Esc' },
+  Backspace: { text: 'Backspace', icon: '⌫' },
+  Tab: { text: 'Tab', icon: '⇥' },
+  Space: { text: 'Espaço', wide: true },
+  Delete: { text: 'Delete', icon: '⌦' },
+  Insert: { text: 'Insert' },
+  Home: { text: 'Home' },
+  End: { text: 'End' },
+  PageUp: { text: 'PgUp' },
+  PageDown: { text: 'PgDn' },
+  CapsLock: { text: 'Caps Lock', icon: '⇪' },
+  NumLock: { text: 'Num Lock' },
+  ScrollLock: { text: 'Scroll Lock' },
+  PrintScreen: { text: 'Print Screen' },
+  Pause: { text: 'Pause' },
+  ContextMenu: { text: 'Menu' },
+  AudioVolumeMute: { text: 'Mudo' },
+  AudioVolumeDown: { text: 'Volume −' },
+  AudioVolumeUp: { text: 'Volume +' },
+  MediaPlayPause: { text: 'Play/Pause' },
+  MediaTrackNext: { text: 'Próxima' },
+  MediaTrackPrevious: { text: 'Anterior' },
+  MediaStop: { text: 'Parar' },
+  'Mouse:left': { text: 'Clique' },
+  'Mouse:right': { text: 'Clique direito' },
+  'Mouse:middle': { text: 'Clique do meio' },
+  'Mouse:back': { text: 'Voltar' },
+  'Mouse:forward': { text: 'Avançar' },
+  'Wheel:up': { text: 'Rolar', icon: '↑' },
+  'Wheel:down': { text: 'Rolar', icon: '↓' },
+  'Wheel:left': { text: 'Rolar', icon: '←' },
+  'Wheel:right': { text: 'Rolar', icon: '→' },
+};
+
+const CHARS: Record<string, string> = {
+  ArrowUp: '↑',
+  ArrowDown: '↓',
+  ArrowLeft: '←',
+  ArrowRight: '→',
+  NumpadAdd: '+',
+  NumpadSubtract: '−',
+  NumpadMultiply: '×',
+  NumpadDivide: '÷',
+  NumpadDecimal: ',',
+};
+
+export function keyFace(id: string, label: string | null | undefined, layout: KeyboardLayout): KeyFace {
+  if (id === 'AltRight' && layout === 'us') return { text: 'Alt', kind: 'named' };
   const named = NAMED[id];
-  if (named) return style === 'symbols' ? named[1] : named[0];
-  if (id.startsWith('Key')) return id.slice(3);
-  if (id.startsWith('Digit')) return id.slice(5);
-  if (id.startsWith('Numpad')) return id.slice(6);
-  if (label) return label.toUpperCase();
-  return id;
+  if (named) return { ...named, kind: 'named' };
+  if (CHARS[id]) return { text: CHARS[id], kind: 'char' };
+  if (id.startsWith('Key')) return { text: id.slice(3), kind: 'char' };
+  if (id.startsWith('Digit')) return { text: id.slice(5), kind: 'char' };
+  if (/^F\d+$/.test(id)) return { text: id, kind: 'char' };
+  if (id.startsWith('Numpad')) return { text: id.slice(6), kind: 'char' };
+
+  const physical = PHYSICAL[id] ?? id;
+  const fromLayout = layout === 'auto' ? undefined : LAYOUT_CHARS[layout][physical];
+  const text = fromLayout ?? label?.toUpperCase() ?? LAYOUT_CHARS.abnt2[physical] ?? id;
+  return { text, kind: 'char' };
 }

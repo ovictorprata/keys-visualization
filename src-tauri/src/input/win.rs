@@ -9,13 +9,14 @@ use std::sync::{
     mpsc::{self, Sender},
     OnceLock,
 };
-use windows_sys::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
+use windows_sys::Win32::Foundation::{LPARAM, LRESULT, POINT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyboardLayout, MapVirtualKeyExW, MAPVK_VK_TO_CHAR,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, DispatchMessageW, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId,
+    CallNextHookEx, DispatchMessageW, GetForegroundWindow, GetMessageW, GetPhysicalCursorPos,
+    GetWindowThreadProcessId,
     SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, HC_ACTION, KBDLLHOOKSTRUCT,
     LLKHF_EXTENDED, MSG, MSLLHOOKSTRUCT, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_KEYDOWN, WM_KEYUP,
     WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEHWHEEL, WM_MOUSEWHEEL,
@@ -89,7 +90,10 @@ unsafe extern "system" fn keyboard_proc(code: i32, wparam: WPARAM, lparam: LPARA
 unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     if code == HC_ACTION as i32 {
         let info = &*(lparam as *const MSLLHOOKSTRUCT);
-        let (x, y) = (info.pt.x, info.pt.y);
+        // Posição em pixels físicos, independente da escala de tela (125%, 150%...)
+        let mut point = POINT { x: info.pt.x, y: info.pt.y };
+        GetPhysicalCursorPos(&mut point);
+        let (x, y) = (point.x, point.y);
         let high = ((info.mouseData >> 16) & 0xFFFF) as u16;
         let mouse = |down, button| Some(Hooked::Mouse { down, button, x, y });
 

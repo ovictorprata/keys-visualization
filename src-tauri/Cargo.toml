@@ -1,6 +1,6 @@
 [package]
 name = "keys-visualization"
-version = "0.1.0"
+version = "0.2.0"
 description = "Mostra na tela as teclas e atalhos que você pressiona"
 authors = ["Victor Prata"]
 edition = "2021"

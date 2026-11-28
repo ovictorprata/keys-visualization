@@ -26,7 +26,7 @@ export function Overlay() {
   if (!settings) return null;
 
   if (editing) {
-    return <EditMode settings={settings} combos={combos} onChange={(position) => update({ position })} />;
+    return <EditMode settings={settings} combos={combos} onChange={update} />;
   }
 
   if (paused) return null;
@@ -34,7 +34,7 @@ export function Overlay() {
   return (
     <div className="overlay-root" style={keyVars(settings)}>
       <KeyStack combos={combos} settings={settings} style={anchorStyle(settings.position)} />
-      <Ripples ripples={ripples} />
+      <Ripples ripples={ripples} showButton={settings.showClickButton} />
     </div>
   );
 }

@@ -16,20 +16,18 @@ Requer Windows 10 ou 11 (usa o WebView2, que já vem no sistema). Como o app ain
 
 ## Como usar
 
-- Ao abrir, aparece a janela de configurações com uma miniatura do seu monitor. **Arraste as teclas** nela para posicionar. Elas encaixam nas bordas e no centro; segure **Alt** para soltar livre. As setas do teclado ajustam fino.
-- **Ajustar na tela real** escurece a tela e deixa você arrastar as teclas no lugar exato. Enter ou Esc concluem.
-- Os 9 pontinhos ao lado são atalhos para cantos, bordas e centro.
-- O bloco cresce para longe da borda em que está preso: no canto inferior direito, novas combinações empilham para cima e para a esquerda.
+- A janela de configurações tem um menu lateral com **Posição**, **Teclas**, **Aparência**, **Mouse** e **Geral**.
+- Em **Posição** aparece uma miniatura do seu monitor. **Arraste as teclas** para posicionar e **puxe os cantos** para mudar o tamanho. Elas encaixam nas bordas e no centro; segure **Alt** para soltar livre. As setas do teclado ajustam fino.
+- **Ajustar na tela real** escurece a tela e deixa você arrastar e redimensionar no lugar exato. Enter ou Esc concluem.
+- Combinações seguidas com o mesmo modificador ficam juntas: `Ctrl` segurado com `K` e depois `E` aparece como uma combinação só. Repetir a mesma tecla mostra um contador no canto dela.
 - Fechar a janela não encerra o app. Ele continua na bandeja do sistema, onde dá para **pausar**, abrir as configurações ou **sair**.
 
 ### Opções
 
-- **Só atalhos** (aparece quando Ctrl, Alt ou Win estão na combinação) ou **tudo que digito**
-- Teclas especiais sozinhas (Enter, Esc, setas, F1 a F12)
-- Cliques do mouse: anel no ponto do clique e combinações como `Ctrl + Clique`
-- Estilos: Tecla, Escuro, Contorno e Só texto; cor dos modificadores, tamanho, cantos, nomes ou símbolos, animação
-- Quantas combinações ficam visíveis e por quanto tempo
-- Escolha do monitor e abrir junto com o Windows
+- **Teclas:** só atalhos ou tudo que você digita; quais teclas aparecem sozinhas (Esc, Tab, F1 a F12 e Print Screen vêm ligadas; Enter, Backspace, setas e outras podem ser ligadas); layout do teclado (automático, ABNT2 ou americano); quantas combinações ficam visíveis e por quanto tempo
+- **Aparência:** em relevo ou plana, cor e opacidade da tecla, cor do texto, maiúsculas/minúsculas, símbolos nas teclas (⇧, ↵, ⊞, ⌫), tamanho, cantos, animação e duração
+- **Mouse:** círculo no clique (cor e tamanho), indicador de qual botão foi usado e atalhos como `Ctrl + Clique`
+- **Geral:** abrir junto com o Windows e restaurar padrões
 
 Teclas que dependem do layout, como o **Ç** do ABNT2, aparecem com o caractere certo, e o AltGr não gera um Ctrl fantasma. A captura não interfere nos acentos.
 

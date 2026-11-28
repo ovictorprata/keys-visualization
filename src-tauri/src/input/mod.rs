@@ -64,7 +64,7 @@ pub fn start(app: AppHandle) {
             let event = match raw {
                 Raw::Key { down, id, label } => InputEvent::Key { down, id, label },
                 Raw::Mouse { down, button, x, y } => {
-                    let local = crate::overlay::to_local(x, y);
+                    let local = crate::overlay::to_local(&app, x, y);
                     InputEvent::Mouse {
                         down,
                         button,

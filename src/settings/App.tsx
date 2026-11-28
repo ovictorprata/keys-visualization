@@ -1,13 +1,26 @@
+import { useState } from 'react';
 import { replaceSettings, type MonitorInfo } from '../shared/api';
-import { DEFAULT_SETTINGS, type Settings } from '../shared/settings';
+import { DEFAULT_SETTINGS } from '../shared/settings';
 import { useKeyHistory } from '../shared/useKeyHistory';
 import { useSettings } from '../shared/useSettings';
-import { Header } from './components/Header';
-import { Stage } from './components/Stage';
-import { DisplaySection } from './sections/DisplaySection';
-import { GeneralSection } from './sections/GeneralSection';
-import { StyleSection } from './sections/StyleSection';
+import { IconAppearance, IconGeneral, IconKeys, IconMouse, IconPosition } from './components/icons';
+import { Sidebar, type NavItem } from './components/Sidebar';
+import { AppearancePage } from './pages/AppearancePage';
+import { GeneralPage } from './pages/GeneralPage';
+import { KeysPage } from './pages/KeysPage';
+import { MousePage } from './pages/MousePage';
+import { PositionPage } from './pages/PositionPage';
 import { useMonitors, usePaused } from './useAppState';
+
+type PageId = 'position' | 'keys' | 'appearance' | 'mouse' | 'general';
+
+const NAV: NavItem<PageId>[] = [
+  { id: 'position', label: 'Posição', icon: <IconPosition /> },
+  { id: 'keys', label: 'Teclas', icon: <IconKeys /> },
+  { id: 'appearance', label: 'Aparência', icon: <IconAppearance /> },
+  { id: 'mouse', label: 'Mouse', icon: <IconMouse /> },
+  { id: 'general', label: 'Geral', icon: <IconGeneral /> },
+];
 
 const FALLBACK_MONITOR: MonitorInfo = {
   id: 'default',
@@ -29,27 +42,29 @@ export function App() {
   const monitors = useMonitors();
   const [paused, setPaused] = usePaused();
   const { combos } = useKeyHistory(settings);
+  const [page, setPage] = useState<PageId>('position');
 
   if (!settings) return null;
 
-  const change = (patch: Partial<Settings>) => update(patch);
   const reset = async () => setLocal(await replaceSettings({ ...DEFAULT_SETTINGS, monitor: settings.monitor }));
+  const common = { settings, onChange: update };
 
   return (
     <div className="app">
-      <Header paused={paused} onPausedChange={setPaused} />
-      <main className="layout">
-        <Stage
-          settings={settings}
-          combos={combos}
-          monitor={pickMonitor(monitors, settings.monitor)}
-          onPosition={(position) => update({ position })}
-        />
-        <aside className="panel" aria-label="Configurações">
-          <DisplaySection settings={settings} onChange={change} />
-          <StyleSection settings={settings} onChange={change} />
-          <GeneralSection settings={settings} monitors={monitors} onChange={change} onReset={reset} />
-        </aside>
+      <Sidebar items={NAV} active={page} onSelect={setPage} paused={paused} onPausedChange={setPaused} />
+      <main className="content">
+        {page === 'position' && (
+          <PositionPage
+            {...common}
+            combos={combos}
+            monitors={monitors}
+            monitor={pickMonitor(monitors, settings.monitor)}
+          />
+        )}
+        {page === 'keys' && <KeysPage {...common} />}
+        {page === 'appearance' && <AppearancePage {...common} combos={combos} />}
+        {page === 'mouse' && <MousePage {...common} />}
+        {page === 'general' && <GeneralPage onReset={reset} />}
       </main>
     </div>
   );

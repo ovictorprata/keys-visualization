@@ -1,11 +1,11 @@
+import { ClickMark } from '../shared/components/ClickMark';
 import type { Ripple } from '../shared/useKeyHistory';
 
-/** Anel que aparece onde o mouse foi clicado */
-export function Ripples({ ripples }: { ripples: Ripple[] }) {
+export function Ripples({ ripples, showButton }: { ripples: Ripple[]; showButton: boolean }) {
   return (
     <>
       {ripples.map((r) => (
-        <span key={r.key} className="ripple" data-button={r.button} style={{ left: r.x, top: r.y }} />
+        <ClickMark key={r.key} button={r.button} showButton={showButton} x={r.x} y={r.y} />
       ))}
     </>
   );

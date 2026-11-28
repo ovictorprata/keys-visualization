@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
-import { isModifier, keyLabel } from '../keys';
+import { keyFace } from '../keys';
 import type { Settings } from '../settings';
 import type { Combo, Token } from '../useKeyHistory';
 import '../styles/keys.css';
 
-/** Texto escuro ou claro, o que tiver mais contraste com a cor de destaque. */
+/** Texto escuro ou claro, o que tiver mais contraste com a cor de fundo. */
 export function readableOn(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
@@ -12,45 +12,43 @@ export function readableOn(hex: string) {
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum > 0.4 ? '#141821' : '#FFFFFF';
+  return lum > 0.4 ? '#17191E' : '#F8F8F8';
+}
+
+function withAlpha(hex: string, alpha: number) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }
 
 export function keyVars(s: Settings): CSSProperties {
   return {
     '--kv-size': `${s.size}px`,
-    '--kv-radius': `${(s.radius / 28) * s.size}px`,
-    '--kv-accent': s.accent,
-    '--kv-on-accent': readableOn(s.accent),
+    '--kv-radius': `${(s.radius / 24) * s.size * 0.9}px`,
+    '--kv-key': withAlpha(s.keyColor, s.keyOpacity),
+    '--kv-key-solid': s.keyColor,
+    '--kv-text': s.textColor ?? readableOn(s.keyColor),
+    '--kv-anim': `${s.animationMs}ms`,
+    '--kv-click': s.clickColor,
+    '--kv-click-size': `${s.clickSize}px`,
   } as CSSProperties;
 }
 
-interface ComboProps {
-  tokens: Token[];
-  count?: number;
-  leaving?: boolean;
-  settings: Settings;
-}
-
-export function KeyCombo({ tokens, count = 1, leaving, settings }: ComboProps) {
+function KeyCap({ token, settings }: { token: Token; settings: Settings }) {
+  const face = keyFace(token.id, token.label, settings.layout);
+  const showIcon = settings.symbols && face.icon;
   return (
-    <div className="kv-combo" data-leaving={leaving || undefined}>
-      {tokens.map((t, i) => (
-        <span className="kv-slot" key={`${t.id}-${i}`}>
-          {i > 0 && settings.showPlus && <span className="kv-plus" aria-hidden>+</span>}
-          <kbd className="kv-key" data-mod={isModifier(t.id) || undefined}>
-            {keyLabel(t.id, t.label, settings.labels)}
-          </kbd>
-        </span>
-      ))}
-      {count > 1 && <span className="kv-count">×{count}</span>}
-    </div>
+    <kbd className="kv-key" data-kind={face.kind} data-wide={face.wide || undefined}>
+      {showIcon && <span className="kv-icon">{face.icon}</span>}
+      <span className="kv-text">{face.text}</span>
+      {token.count > 1 && <span className="kv-badge">{token.count}</span>}
+    </kbd>
   );
 }
 
 interface StackProps {
   combos: Combo[];
   settings: Settings;
-  /** Mostrado quando não há nada no histórico (prévia nas configurações) */
+  /** Mostrado quando não há nada no histórico (prévias nas configurações) */
   fallback?: Token[];
   style?: CSSProperties;
   className?: string;
@@ -65,17 +63,27 @@ export function KeyStack({ combos, settings, fallback, style, className }: Stack
   return (
     <div
       className={`kv-stack ${className ?? ''}`}
-      data-theme={settings.theme}
+      data-style={settings.keyStyle}
+      data-symbols={settings.symbols || undefined}
+      data-case={settings.textCase}
       data-anim={settings.animation}
       data-align-x={alignX}
       data-align-y={alignY}
       style={{ ...keyVars(settings), ...style }}
     >
       {showFallback ? (
-        <KeyCombo tokens={fallback} settings={settings} />
+        <div className="kv-combo">
+          {fallback.map((t, i) => (
+            <KeyCap key={`${t.id}-${i}`} token={t} settings={settings} />
+          ))}
+        </div>
       ) : (
         items.map((c) => (
-          <KeyCombo key={c.key} tokens={c.tokens} count={c.count} leaving={c.leaving} settings={settings} />
+          <div key={c.key} className="kv-combo" data-leaving={c.leaving || undefined}>
+            {c.tokens.map((t, i) => (
+              <KeyCap key={`${t.id}-${i}`} token={t} settings={settings} />
+            ))}
+          </div>
         ))
       )}
     </div>
