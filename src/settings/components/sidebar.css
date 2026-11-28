@@ -71,15 +71,6 @@
   cursor: pointer;
 }
 .status-text { flex: 1; }
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #1fa971;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #1fa971 22%, transparent);
-}
-.sidebar-status[data-paused] .status-dot { background: var(--track-strong); box-shadow: none; }
-
 /* Janela estreita: menu vira uma barra no topo */
 @media (max-width: 700px) {
   .sidebar {

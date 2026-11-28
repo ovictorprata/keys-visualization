@@ -63,7 +63,6 @@ export function Sidebar<T extends string>({ items, active, onSelect, paused, onP
       </ul>
 
       <label className="sidebar-status" data-paused={paused || undefined}>
-        <span className="status-dot" aria-hidden />
         <span className="status-text">{t(paused ? 'status.paused' : 'status.showing')}</span>
         <input
           type="checkbox"
