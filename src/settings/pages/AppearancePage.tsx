@@ -11,6 +11,7 @@ const DEMO: Combo[] = [
   { ids: ['MetaLeft', 'ShiftLeft', 'KeyS'], counts: [1, 1, 1] },
   { ids: ['ControlLeft', 'KeyZ'], counts: [1, 3] },
   { ids: ['Enter', 'Backspace', 'ArrowLeft'], counts: [1, 1, 1] },
+  { ids: ['ControlLeft', 'Mouse:left', 'Mouse:right', 'Wheel:down'], counts: [1, 1, 1, 1] },
 ].map((d, i) => ({
   key: -1 - i,
   tokens: d.ids.map((id, j) => ({ id, count: d.counts[j] })),

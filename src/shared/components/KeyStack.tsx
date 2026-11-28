@@ -41,7 +41,12 @@ function KeyCap({ token, settings }: { token: Token; settings: Settings }) {
   const { t } = useI18n();
   const face = keyFace(token.id, token.label, settings.layout, t);
   // Setas são só ícone; teclas com nome seguem a opção Símbolo / Nome / Ambos
-  const iconOnly = Boolean(face.icon && (!face.text || settings.keyLabel === 'symbol'));
+  const iconOnly = Boolean(
+    face.icon &&
+      (!face.text ||
+        settings.keyLabel === 'symbol' ||
+        (face.iconFirst && settings.keyLabel === 'both')),
+  );
   const showIcon = face.icon && (iconOnly || settings.keyLabel !== 'name');
   const showText = !iconOnly;
   return (
@@ -50,6 +55,7 @@ function KeyCap({ token, settings }: { token: Token; settings: Settings }) {
       data-kind={face.kind}
       data-wide={face.wide || undefined}
       data-icon-only={iconOnly || undefined}
+      data-mouse={face.iconFirst || undefined}
     >
       {showIcon && face.icon && <KeyIcon name={face.icon} />}
       {showText && <span className="kv-text">{face.text}</span>}

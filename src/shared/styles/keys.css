@@ -58,6 +58,13 @@
   width: 0.92em;
   height: 0.92em;
 }
+/* Mouse sozinho na tecla: um pouco maior, para o botão destacado ficar visível */
+.kv-key[data-icon-only][data-mouse] { min-width: 2.2em; }
+.kv-key[data-icon-only] .kv-icon-mouse {
+  width: 1.3em;
+  height: 1.3em;
+  overflow: visible;
+}
 
 .kv-stack[data-case='upper'] .kv-text { text-transform: uppercase; }
 .kv-stack[data-case='lower'] .kv-text { text-transform: lowercase; }

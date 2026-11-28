@@ -72,17 +72,27 @@ export interface KeyFace {
   text: string;
   /** Ícone da tecla (Shift, Enter, setas...) */
   icon?: KeyIconName;
+  /** Mostrar só o ícone também no modo "Ambos" (mouse: o desenho já diz tudo) */
+  iconFirst?: boolean;
   /** Tecla com nome (Shift, Enter) ou de um caractere só (A, 7, ←) */
   kind: 'named' | 'char';
   wide?: boolean;
 }
 
+export type MouseIconName =
+  | 'mouse-left' | 'mouse-right' | 'mouse-middle' | 'mouse-back' | 'mouse-forward'
+  | 'wheel-up' | 'wheel-down' | 'wheel-left' | 'wheel-right';
+
 export type KeyIconName =
   | 'shift' | 'win' | 'enter' | 'backspace' | 'tab' | 'caps' | 'delete'
-  | 'up' | 'down' | 'left' | 'right';
+  | 'up' | 'down' | 'left' | 'right'
+  | MouseIconName;
 
 /** text: nome fixo; msg: nome traduzido conforme o idioma */
-const NAMED: Record<string, { text?: string; msg?: MessageKey; icon?: KeyIconName; wide?: boolean }> = {
+const NAMED: Record<
+  string,
+  { text?: string; msg?: MessageKey; icon?: KeyIconName; wide?: boolean; iconFirst?: boolean }
+> = {
   ControlLeft: { msg: 'keyname.ctrl' },
   ControlRight: { msg: 'keyname.ctrl' },
   AltLeft: { text: 'Alt' },
@@ -116,15 +126,15 @@ const NAMED: Record<string, { text?: string; msg?: MessageKey; icon?: KeyIconNam
   MediaTrackNext: { msg: 'keyname.next' },
   MediaTrackPrevious: { msg: 'keyname.previous' },
   MediaStop: { msg: 'keyname.stop' },
-  'Mouse:left': { msg: 'keyname.click' },
-  'Mouse:right': { msg: 'keyname.rightClick' },
-  'Mouse:middle': { msg: 'keyname.middleClick' },
-  'Mouse:back': { msg: 'keyname.back' },
-  'Mouse:forward': { msg: 'keyname.forward' },
-  'Wheel:up': { msg: 'keyname.scroll', icon: 'up' },
-  'Wheel:down': { msg: 'keyname.scroll', icon: 'down' },
-  'Wheel:left': { msg: 'keyname.scroll', icon: 'left' },
-  'Wheel:right': { msg: 'keyname.scroll', icon: 'right' },
+  'Mouse:left': { msg: 'keyname.click', icon: 'mouse-left', iconFirst: true },
+  'Mouse:right': { msg: 'keyname.rightClick', icon: 'mouse-right', iconFirst: true },
+  'Mouse:middle': { msg: 'keyname.middleClick', icon: 'mouse-middle', iconFirst: true },
+  'Mouse:back': { msg: 'keyname.back', icon: 'mouse-back', iconFirst: true },
+  'Mouse:forward': { msg: 'keyname.forward', icon: 'mouse-forward', iconFirst: true },
+  'Wheel:up': { msg: 'keyname.scroll', icon: 'wheel-up', iconFirst: true },
+  'Wheel:down': { msg: 'keyname.scroll', icon: 'wheel-down', iconFirst: true },
+  'Wheel:left': { msg: 'keyname.scroll', icon: 'wheel-left', iconFirst: true },
+  'Wheel:right': { msg: 'keyname.scroll', icon: 'wheel-right', iconFirst: true },
 };
 
 const ARROWS: Record<string, KeyIconName> = {
@@ -152,7 +162,7 @@ export function keyFace(
   const named = NAMED[id];
   if (named) {
     const text = named.msg ? t(named.msg) : (named.text ?? id);
-    return { text, icon: named.icon, wide: named.wide, kind: 'named' };
+    return { text, icon: named.icon, wide: named.wide, iconFirst: named.iconFirst, kind: 'named' };
   }
   if (ARROWS[id]) return { text: '', icon: ARROWS[id], kind: 'char' };
   if (CHARS[id]) return { text: CHARS[id], kind: 'char' };
