@@ -25,7 +25,7 @@ Requer Windows 10 ou 11 (usa o WebView2, que já vem no sistema). Como o app ain
 ### Opções
 
 - **Teclas:** só atalhos ou tudo que você digita; quais teclas aparecem sozinhas (Esc, Tab, F1 a F12 e Print Screen vêm ligadas; Enter, Backspace, setas e outras podem ser ligadas); layout do teclado (automático, ABNT2 ou americano); quantas combinações ficam visíveis e por quanto tempo
-- **Aparência:** em relevo ou plana, cor e opacidade da tecla, cor do texto, maiúsculas/minúsculas, símbolos nas teclas (⇧, ↵, ⊞, ⌫), tamanho, cantos, animação e duração
+- **Aparência:** em relevo ou plana, cor e opacidade da tecla, cor do texto, maiúsculas/minúsculas, teclas como Shift e Enter com símbolo, nome ou ambos, tamanho, cantos, animação e duração
 - **Mouse:** círculo no clique (cor e tamanho), indicador de qual botão foi usado e atalhos como `Ctrl + Clique`
 - **Geral:** abrir junto com o Windows e restaurar padrões
 

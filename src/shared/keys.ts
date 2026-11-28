@@ -68,35 +68,39 @@ const LAYOUT_CHARS: Record<Exclude<KeyboardLayout, 'auto'>, Record<string, strin
 export interface KeyFace {
   /** Nome ou caractere */
   text: string;
-  /** Símbolo do canto da tecla (Shift, Enter...) */
-  icon?: string;
+  /** Ícone da tecla (Shift, Enter, setas...) */
+  icon?: KeyIconName;
   /** Tecla com nome (Shift, Enter) ou de um caractere só (A, 7, ←) */
   kind: 'named' | 'char';
   wide?: boolean;
 }
 
-const NAMED: Record<string, { text: string; icon?: string; wide?: boolean }> = {
+export type KeyIconName =
+  | 'shift' | 'win' | 'enter' | 'backspace' | 'tab' | 'caps' | 'delete'
+  | 'up' | 'down' | 'left' | 'right';
+
+const NAMED: Record<string, { text: string; icon?: KeyIconName; wide?: boolean }> = {
   ControlLeft: { text: 'Ctrl' },
   ControlRight: { text: 'Ctrl' },
   AltLeft: { text: 'Alt' },
   AltRight: { text: 'AltGr' },
-  ShiftLeft: { text: 'Shift', icon: '⇧' },
-  ShiftRight: { text: 'Shift', icon: '⇧' },
-  MetaLeft: { text: 'Win', icon: '⊞' },
-  MetaRight: { text: 'Win', icon: '⊞' },
-  Enter: { text: 'Enter', icon: '↵' },
-  NumpadEnter: { text: 'Enter', icon: '↵' },
+  ShiftLeft: { text: 'Shift', icon: 'shift' },
+  ShiftRight: { text: 'Shift', icon: 'shift' },
+  MetaLeft: { text: 'Win', icon: 'win' },
+  MetaRight: { text: 'Win', icon: 'win' },
+  Enter: { text: 'Enter', icon: 'enter' },
+  NumpadEnter: { text: 'Enter', icon: 'enter' },
   Escape: { text: 'Esc' },
-  Backspace: { text: 'Backspace', icon: '⌫' },
-  Tab: { text: 'Tab', icon: '⇥' },
+  Backspace: { text: 'Backspace', icon: 'backspace' },
+  Tab: { text: 'Tab', icon: 'tab' },
   Space: { text: 'Espaço', wide: true },
-  Delete: { text: 'Delete', icon: '⌦' },
+  Delete: { text: 'Delete', icon: 'delete' },
   Insert: { text: 'Insert' },
   Home: { text: 'Home' },
   End: { text: 'End' },
   PageUp: { text: 'PgUp' },
   PageDown: { text: 'PgDn' },
-  CapsLock: { text: 'Caps Lock', icon: '⇪' },
+  CapsLock: { text: 'Caps Lock', icon: 'caps' },
   NumLock: { text: 'Num Lock' },
   ScrollLock: { text: 'Scroll Lock' },
   PrintScreen: { text: 'Print Screen' },
@@ -114,17 +118,20 @@ const NAMED: Record<string, { text: string; icon?: string; wide?: boolean }> = {
   'Mouse:middle': { text: 'Clique do meio' },
   'Mouse:back': { text: 'Voltar' },
   'Mouse:forward': { text: 'Avançar' },
-  'Wheel:up': { text: 'Rolar', icon: '↑' },
-  'Wheel:down': { text: 'Rolar', icon: '↓' },
-  'Wheel:left': { text: 'Rolar', icon: '←' },
-  'Wheel:right': { text: 'Rolar', icon: '→' },
+  'Wheel:up': { text: 'Rolar', icon: 'up' },
+  'Wheel:down': { text: 'Rolar', icon: 'down' },
+  'Wheel:left': { text: 'Rolar', icon: 'left' },
+  'Wheel:right': { text: 'Rolar', icon: 'right' },
+};
+
+const ARROWS: Record<string, KeyIconName> = {
+  ArrowUp: 'up',
+  ArrowDown: 'down',
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
 };
 
 const CHARS: Record<string, string> = {
-  ArrowUp: '↑',
-  ArrowDown: '↓',
-  ArrowLeft: '←',
-  ArrowRight: '→',
   NumpadAdd: '+',
   NumpadSubtract: '−',
   NumpadMultiply: '×',
@@ -136,6 +143,7 @@ export function keyFace(id: string, label: string | null | undefined, layout: Ke
   if (id === 'AltRight' && layout === 'us') return { text: 'Alt', kind: 'named' };
   const named = NAMED[id];
   if (named) return { ...named, kind: 'named' };
+  if (ARROWS[id]) return { text: '', icon: ARROWS[id], kind: 'char' };
   if (CHARS[id]) return { text: CHARS[id], kind: 'char' };
   if (id.startsWith('Key')) return { text: id.slice(3), kind: 'char' };
   if (id.startsWith('Digit')) return { text: id.slice(5), kind: 'char' };

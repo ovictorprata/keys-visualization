@@ -3,6 +3,8 @@ export type KeyStyle = 'raised' | 'flat';
 export type KeyboardLayout = 'auto' | 'abnt2' | 'us';
 export type Animation = 'pop' | 'slide' | 'fade' | 'none';
 export type TextCase = 'upper' | 'title' | 'lower';
+/** Como mostrar teclas que têm símbolo (Shift, Enter, Win...) */
+export type KeyLabel = 'symbol' | 'name' | 'both';
 export type AlignX = 'left' | 'center' | 'right';
 export type AlignY = 'top' | 'middle' | 'bottom';
 
@@ -32,7 +34,7 @@ export interface Settings {
   /** null = automático (contraste com a cor da tecla) */
   textColor: string | null;
   textCase: TextCase;
-  symbols: boolean;
+  keyLabel: KeyLabel;
   size: number;
   radius: number;
   animation: Animation;
@@ -79,7 +81,7 @@ export const DEFAULT_SETTINGS: Settings = {
   keyOpacity: 1,
   textColor: null,
   textCase: 'title',
-  symbols: true,
+  keyLabel: 'both',
   size: 22,
   radius: 12,
   animation: 'pop',
@@ -126,7 +128,7 @@ export function normalizeSettings(raw: unknown): Settings {
     keyOpacity: num(r.keyOpacity, 0.3, 1, d.keyOpacity),
     textColor: r.textColor === null ? null : color(r.textColor, '') || null,
     textCase: pick(r.textCase, ['upper', 'title', 'lower'] as const, d.textCase),
-    symbols: bool(r.symbols, d.symbols),
+    keyLabel: pick(r.keyLabel, ['symbol', 'name', 'both'] as const, r.symbols === false ? 'name' : d.keyLabel),
     size: num(r.size, 12, 60, d.size),
     radius: num(r.radius, 0, 24, d.radius),
     animation: pick(r.animation, ['pop', 'slide', 'fade', 'none'] as const, d.animation),

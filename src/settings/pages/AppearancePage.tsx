@@ -2,13 +2,14 @@ import { KeyStack } from '../../shared/components/KeyStack';
 import { KEY_COLORS, TEXT_COLORS } from '../../shared/settings';
 import type { Combo } from '../../shared/useKeyHistory';
 import { Group, Page, Preview, Row } from '../components/Page';
-import { Segmented, Slider, Swatches, Switch } from '../components/controls';
+import { Segmented, Slider, Swatches } from '../components/controls';
 import type { PageProps } from './types';
 
 /** Exemplos com tecla de símbolo, combinação longa e contador de repetição */
 const DEMO: Combo[] = [
   { ids: ['MetaLeft', 'ShiftLeft', 'KeyS'], counts: [1, 1, 1] },
   { ids: ['ControlLeft', 'KeyZ'], counts: [1, 3] },
+  { ids: ['Enter', 'Backspace', 'ArrowLeft'], counts: [1, 1, 1] },
 ].map((d, i) => ({
   key: -1 - i,
   tokens: d.ids.map((id, j) => ({ id, count: d.counts[j] })),
@@ -102,8 +103,17 @@ export function AppearancePage({ settings, onChange, combos }: PageProps & { com
             ]}
           />
         </Row>
-        <Row title="Símbolos nas teclas" hint="⇧ no Shift, ↵ no Enter, ⊞ no Win, ⌫ no Backspace.">
-          <Switch label="Símbolos nas teclas" checked={settings.symbols} onChange={(symbols) => onChange({ symbols })} />
+        <Row title="Shift, Enter, Win e afins" hint="Mostrar o símbolo da tecla, o nome dela ou os dois.">
+          <Segmented
+            label="Shift, Enter, Win e afins"
+            value={settings.keyLabel}
+            onChange={(keyLabel) => onChange({ keyLabel })}
+            options={[
+              { value: 'symbol', label: 'Símbolo' },
+              { value: 'name', label: 'Nome' },
+              { value: 'both', label: 'Ambos' },
+            ]}
+          />
         </Row>
       </Group>
 

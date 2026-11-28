@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { keyFace } from '../keys';
+import { KeyIcon } from './KeyIcon';
 import type { Settings } from '../settings';
 import type { Combo, Token } from '../useKeyHistory';
 import '../styles/keys.css';
@@ -35,11 +36,19 @@ export function keyVars(s: Settings): CSSProperties {
 
 function KeyCap({ token, settings }: { token: Token; settings: Settings }) {
   const face = keyFace(token.id, token.label, settings.layout);
-  const showIcon = settings.symbols && face.icon;
+  // Setas são só ícone; teclas com nome seguem a opção Símbolo / Nome / Ambos
+  const iconOnly = Boolean(face.icon && (!face.text || settings.keyLabel === 'symbol'));
+  const showIcon = face.icon && (iconOnly || settings.keyLabel !== 'name');
+  const showText = !iconOnly;
   return (
-    <kbd className="kv-key" data-kind={face.kind} data-wide={face.wide || undefined}>
-      {showIcon && <span className="kv-icon">{face.icon}</span>}
-      <span className="kv-text">{face.text}</span>
+    <kbd
+      className="kv-key"
+      data-kind={face.kind}
+      data-wide={face.wide || undefined}
+      data-icon-only={iconOnly || undefined}
+    >
+      {showIcon && face.icon && <KeyIcon name={face.icon} />}
+      {showText && <span className="kv-text">{face.text}</span>}
       {token.count > 1 && <span className="kv-badge">{token.count}</span>}
     </kbd>
   );
@@ -64,7 +73,6 @@ export function KeyStack({ combos, settings, fallback, style, className }: Stack
     <div
       className={`kv-stack ${className ?? ''}`}
       data-style={settings.keyStyle}
-      data-symbols={settings.symbols || undefined}
       data-case={settings.textCase}
       data-anim={settings.animation}
       data-align-x={alignX}

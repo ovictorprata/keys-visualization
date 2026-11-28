@@ -26,8 +26,10 @@
 
 .kv-key {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
   box-sizing: border-box;
   height: 2.2em;
   min-width: 2.2em;
@@ -42,20 +44,19 @@
 .kv-text { font-weight: 560; }
 .kv-key[data-kind='char'] .kv-text { font-size: 1em; }
 .kv-key[data-kind='named'] { min-width: 3.2em; }
-.kv-key[data-kind='named'] .kv-text { font-size: 0.56em; letter-spacing: 0.01em; }
+.kv-key[data-kind='named'] .kv-text { font-size: 0.6em; letter-spacing: 0.01em; }
 .kv-key[data-wide] { min-width: 6.5em; }
+.kv-key[data-icon-only][data-kind='named'] { min-width: 2.6em; }
 
-/* Com símbolos: nome no canto inferior esquerdo e símbolo no superior direito */
-.kv-stack[data-symbols] .kv-key[data-kind='named'] {
-  place-items: end start;
-  padding: 0.42em 0.5em;
-}
+/* Ícone ao lado do nome; sozinho, fica do tamanho de uma letra */
 .kv-icon {
-  position: absolute;
-  top: 0.38em;
-  right: 0.46em;
-  font-size: 0.62em;
-  line-height: 1;
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+}
+.kv-key[data-icon-only] .kv-icon {
+  width: 0.92em;
+  height: 0.92em;
 }
 
 .kv-stack[data-case='upper'] .kv-text { text-transform: uppercase; }
@@ -90,7 +91,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 0.12em 0.4em rgba(0, 0, 0, 0.28);
 }
-.kv-stack[data-style='raised'][data-symbols] .kv-key[data-kind='named'] { padding-bottom: 0.56em; }
 
 /* Plana */
 .kv-stack[data-style='flat'] .kv-key {
