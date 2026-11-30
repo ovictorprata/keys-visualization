@@ -69,6 +69,7 @@ export const SOLO_GROUPS: { id: string; label: string | MessageKey; keys: string
   { id: 'tab', label: 'Tab', keys: ['Tab'] },
   { id: 'enter', label: 'Enter', keys: ['Enter', 'NumpadEnter'] },
   { id: 'backspace', label: 'Backspace', keys: ['Backspace'] },
+  { id: 'space', label: 'keyname.space', keys: ['Space'] },
   { id: 'delete', label: 'solo.delete', keys: ['Delete', 'Insert'] },
   { id: 'arrows', label: 'solo.arrows', keys: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] },
   { id: 'navigation', label: 'Home, End, PgUp, PgDn', keys: ['Home', 'End', 'PageUp', 'PageDown'] },
